@@ -3,6 +3,7 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import worker from "../src/worker.js";
 
 // A stand-in for the static assets binding: it answers every request with
@@ -60,4 +61,24 @@ test("go get of a path that is not a module goes to the static assets", async ()
 test("a name that only starts like a module is not a module", async () => {
   const res = await get("/pumi-other?go-get=1");
   assert.equal(await res.text(), "asset /pumi-other");
+});
+
+test("a visit to a module path with go-get set to another value redirects", async () => {
+  for (const query of ["?go-get=0", "?go-get="]) {
+    const res = await get(`/pumi${query}`);
+    assert.equal(res.status, 302);
+  }
+});
+
+test("the go-import page says it is html in utf-8", async () => {
+  const res = await get("/pumi?go-get=1");
+  assert.equal(res.headers.get("content-type"), "text/html; charset=utf-8");
+});
+
+// The Worker keeps a Go module path from reaching the static assets only
+// when the Worker runs before the assets are looked up.
+test("wrangler.jsonc runs the Worker before the static assets", async () => {
+  const text = await readFile(new URL("../wrangler.jsonc", import.meta.url), "utf8");
+  const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
+  assert.equal(config.assets.run_worker_first, true);
 });

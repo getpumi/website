@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 // SPDX-FileCopyrightText: The Pumi Authors
 
-// The Worker of getpumi.dev. It answers the Go vanity import paths
-// getpumi.dev/<repo>/... with the repository github.com/getpumi/<repo>, and
-// passes every other request to the website's static assets in public/.
+// The Worker of getpumi.dev. For a path under getpumi.dev/<repo>, where
+// <repo> is in repos, a request with ?go-get=1 gets the go-import tag for
+// the repository github.com/getpumi/<repo>, and any other visit redirects to
+// the package's documentation on pkg.go.dev. Every other request goes to the
+// website's static assets in public/.
 
 // Add each new Go module's repository here.
 const repos = ["pumi", "adapter-claude-code", "adapter-codex", "adapter-openspec"];
