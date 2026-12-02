@@ -14,3 +14,5 @@ A merge to `main` deploys the Worker to `getpumi.dev` at once. A change to `src/
 ## Facts
 
 - Cloud threads only: requests to getpumi.dev from the container fail (checked on 2026-12-02), so the live site cannot be read there; `npx wrangler dev` serves the Worker locally.
+- Workers Builds (checked on 2026-12-02): connecting a Worker to a repository in the dashboard (Settings → Builds) does not build it; the first build runs on the next push to the production branch. Preview builds run `npx wrangler preview` for other branches and pull requests. The connection needs the "Cloudflare Workers and Pages" GitHub App installed on getpumi with access to this repository.
+- The live Worker that this repository replaced (read from the dashboard on 2026-12-02) answered every path that is not a module path with a plain 404 "Not found".
