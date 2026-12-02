@@ -18,5 +18,8 @@
     "not_found_handling": "404-page"
   },
   "observability": { "enabled": true },
+  // Workers Builds runs `npx wrangler preview` for branches other than
+  // main, which needs this block, even when it is empty.
+  "previews": {},
   "send_metrics": false
 }
