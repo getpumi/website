@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: Apache-2.0
+// SPDX-FileCopyrightText: The Pumi Authors
+{
+  // Workers Builds deploys this Worker on each push to main. The name must
+  // match the Worker in the Cloudflare dashboard.
+  "name": "go-vanity",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-11-19",
+  "routes": [{ "pattern": "getpumi.dev", "custom_domain": true }],
+  "workers_dev": true,
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    // The Worker sees every request first, so a Go module path never
+    // reaches the assets.
+    "run_worker_first": true,
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "observability": { "enabled": true },
+  "send_metrics": false
+}
