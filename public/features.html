@@ -1,0 +1,322 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: The Pumi Authors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pumi Features</title>
+<meta name="description" content="What each part of Pumi does, and the license it is under.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap">
+<style>
+/* Layout: Carbon 16-column grid at 1184px, 8px spacing steps; szűr surface (felt ground, thread outlines, sewn pieces, one red hem). brand/ui.md, 0210-0224. */
+:root{
+  --felt:#F6F4EE; --felt-deep:#ECE8DE; --surface:#FFFFFF; --hover:#EFECE4;
+  --thread:#1D1C1A; --muted:#5C5850; --seam:#8A857A; --soft:#DCD7CB;
+  --bar:#1D1C1A; --bar-ink:#F6F4EE; --bar-muted:#B8B3A8;
+  --red:#A8281E; --ochre:#7F5300; --blue:#1F5FBF; --green:#1C7329; --quiet:#5C5850; --on-piece:#FFFFFF;
+  --t-ochre:#E2A84A; --t-blue:#6FA4F2; --t-green:#5DC46B; --t-red:#EE7A6C;
+  --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono:"Fira Code", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --felt:#1A1917; --felt-deep:#131211; --surface:#23211E; --hover:#2C2A26;
+  --thread:#EFECE5; --muted:#ABA69B; --seam:#7D786E; --soft:#36332E;
+  --bar:#0E0D0C; --bar-ink:#EFECE5; --bar-muted:#ABA69B;
+  --red:#EE7A6C; --ochre:#E2A84A; --blue:#6FA4F2; --green:#5DC46B; --quiet:#ABA69B; --on-piece:#1A1917; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --felt:#1A1917; --felt-deep:#131211; --surface:#23211E; --hover:#2C2A26;
+  --thread:#EFECE5; --muted:#ABA69B; --seam:#7D786E; --soft:#36332E;
+  --bar:#0E0D0C; --bar-ink:#EFECE5; --bar-muted:#ABA69B;
+  --red:#EE7A6C; --ochre:#E2A84A; --blue:#6FA4F2; --green:#5DC46B; --quiet:#ABA69B; --on-piece:#1A1917; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--felt);color:var(--thread);font-family:var(--sans);font-size:17px;line-height:26px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+.in{max-width:1184px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono,code,pre{font-family:var(--mono)}
+.nolig{font-variant-ligatures:none}
+.num{font-family:var(--mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums}
+.mk-d{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mk-l{display:none}:root:not([data-theme="light"]) .mk-d{display:block}}
+:root[data-theme="dark"] .mk-l{display:none} :root[data-theme="dark"] .mk-d{display:block}
+
+/* top bar */
+.top{background:var(--bar);color:var(--bar-ink)}
+.top .in{display:flex;align-items:center;gap:24px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:21px}
+.brand svg{width:34px;height:34px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;font-weight:600;padding:0 12px;height:40px;display:inline-flex;align-items:center}
+.top nav a:hover{background:#2C2A26}
+.top nav a.cta{border:1px solid var(--bar-ink);margin-left:8px}
+.top :focus-visible{outline-color:var(--bar-ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--thread);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;background:var(--surface);color:var(--thread);white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--thread);color:var(--felt)}
+.btn.p:hover{opacity:.88}
+.btn.lg{height:48px;padding:0 22px;font-size:16px}
+.btn.sm{height:32px;padding:0 12px;font-size:14px}
+.btn.x{border-color:var(--red);color:var(--red)}
+.btn.x.fill{background:var(--red);color:var(--on-piece)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* status */
+.piece{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 7px;font:700 13px/1 var(--sans);color:var(--on-piece);background:var(--c);white-space:nowrap;
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.piece i,.g{font-style:normal;font-family:var(--mono);font-variant-ligatures:none}
+.piece i{font-size:12px}
+.st{color:var(--c);font-weight:600;white-space:nowrap}
+.c-n{--c:var(--ochre)} .c-r{--c:var(--blue)} .c-w{--c:var(--quiet)} .c-p{--c:var(--green)} .c-f{--c:var(--red)} .c-x{--c:var(--quiet)}
+
+/* rovás meter: seam outline, thread fill, a notch at each tenth */
+.rovas{position:relative;height:10px;width:96px;border:1px solid var(--seam);background:var(--surface);flex:none}
+.rovas b{position:absolute;inset:0 auto 0 0;background:var(--thread)}
+.rovas::after{content:"";position:absolute;inset:0 0 50% 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--seam) calc(10% - 1px) 10%)}
+.cost{display:flex;align-items:center;gap:10px;justify-content:flex-end;white-space:nowrap}
+
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--soft)}
+h1{margin:0;font-size:60px;line-height:64px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0;font-size:34px;line-height:42px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;max-width:22ch}
+h3{margin:0;font-size:20px;line-height:28px;font-weight:700}
+p{margin:0}
+.lead{font-size:20px;line-height:30px;max-width:54ch}
+.body{max-width:60ch;display:grid;gap:14px}
+.muted{color:var(--muted)}
+.cap{font-size:13px;line-height:18px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--thread);min-width:0}
+.ph{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--thread);flex-wrap:wrap}
+.ph h3{font-size:16px;line-height:22px}
+.scroll{overflow-x:auto}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:72px 80px}
+.hero .lead{margin-top:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* plan table */
+table{border-collapse:collapse;width:100%}
+th{height:32px;text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--thread);background:var(--felt-deep);white-space:nowrap}
+td{height:40px;padding:8px 12px;border-bottom:1px solid var(--soft);font-size:15px;line-height:20px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th.r,td.r{text-align:right}
+.plans td:first-child,.plans th:first-child{padding-left:16px}
+.plans tr.needs td:first-child{background:linear-gradient(var(--ochre) 50%,transparent 0) 4px 0/1.5px 8px repeat-y}
+.plans tr.ended td{color:var(--muted)}
+.pid{font-family:var(--mono);font-variant-ligatures:none;font-size:14px;white-space:nowrap}
+.hero .att{display:none}
+.hero .rovas{width:56px}
+.hero td,.hero th{padding-left:10px;padding-right:10px}
+.sub{display:block;font-size:13px;color:var(--muted);line-height:18px}
+
+/* problem */
+.problem .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+
+/* path: pieces sewn edge to edge */
+.path{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface)}
+.path li{padding:12px 12px 14px;border-right:1px dashed var(--seam);display:grid;gap:4px;align-content:start;min-width:0}
+.path li:last-child{border-right:0}
+.path .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.path b{font-size:15px;line-height:20px}
+.path span{font-size:13px;line-height:18px;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;margin-top:48px}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+
+/* timeline */
+.tl{padding:16px 16px 8px}
+.tg{position:relative;padding-left:28px;padding-bottom:12px}
+.tg::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--thread)}
+.tg:last-child::before{bottom:auto;height:14px}
+.tg h4{margin:0 0 6px;font-size:14px;line-height:20px;font-weight:700;display:flex;gap:8px}
+.tg h4 span{font-weight:400;color:var(--muted)}
+.tg h4::before{content:"";position:absolute;left:3px;top:4px;width:11px;height:11px;background:var(--surface);border:1px solid var(--thread)}
+.ev{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:2px 8px;padding:5px 0;font-size:15px;line-height:20px}
+.ev .g{color:var(--c);font-size:14px}
+.ev .t{grid-column:2;font-family:var(--mono);font-variant-ligatures:none;font-size:12px;line-height:16px;color:var(--muted)}
+.ev a{font-size:13px;color:var(--muted);white-space:nowrap}
+.tl .more{display:flex;justify-content:flex-end;border-top:1px solid var(--soft);padding-top:8px;margin-top:4px}
+
+/* escalation card */
+.esc{position:relative;background:var(--surface);border:1px solid var(--thread);padding:20px;display:grid;gap:16px}
+.esc::after{content:"";position:absolute;inset:4px;border:1.5px dashed var(--ochre);pointer-events:none}
+.esc.done::after{display:none}
+.esc .meta{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.esc .q{font-size:17px;line-height:26px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:88px;resize:vertical;border:1px solid var(--seam);background:var(--surface);color:var(--thread);font:16px/24px var(--sans);padding:8px 12px;border-radius:0}
+textarea:hover{border-color:var(--thread)}
+textarea:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+textarea[readonly]{border-color:transparent;background:var(--felt-deep);padding-left:12px}
+.help{font-size:13px;color:var(--muted);margin-top:6px}
+.err{font-size:14px;color:var(--red);margin-top:6px}
+textarea.bad{border:2px solid var(--red)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px}
+
+/* terminal */
+.term{margin:0;background:var(--bar);color:var(--bar-ink);padding:16px 18px;font-size:14px;line-height:22px;font-variant-ligatures:none;white-space:pre;overflow-x:auto;border:1px solid var(--thread)}
+.term .m{color:var(--bar-muted)} .term .y{color:var(--t-ochre)} .term .b{color:var(--t-blue)} .term .gr{color:var(--t-green)} .term .k{color:var(--bar-ink);font-weight:500}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;margin-top:40px}
+.pair > *{min-width:0}
+.pair .panel+.panel{border-left:0}
+.trailers{margin:0;padding:16px;font-size:14px;line-height:22px;font-variant-ligatures:none;white-space:pre;overflow-x:auto}
+.trailers .k{color:var(--green);font-weight:500}
+.trailers .m{color:var(--muted)}
+
+/* profile */
+.prof td:nth-child(2){font-weight:600}
+.resp{display:inline-flex;align-items:center;gap:6px}
+.resp.warn{color:var(--muted)}
+.inv td{background:var(--felt-deep)}
+
+/* neutrality diagram */
+.dia{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin-top:40px}
+.core{background:var(--thread);color:var(--felt);padding:20px;display:grid;gap:10px;align-content:center}
+.core b{font-size:20px}
+.core ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:15px}
+.wire{position:relative}
+.wire::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--thread)}
+.ports{display:grid;border:1px solid var(--thread);background:var(--surface)}
+.port{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--soft);align-items:baseline}
+.port:last-child{border-bottom:0}
+.port .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--thread);padding:2px 10px;font-size:14px;line-height:20px}
+.chip.open{border-style:dashed;border-color:var(--seam);color:var(--muted)}
+
+/* where it runs: two pieces sewn edge to edge */
+.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border:1px solid var(--thread);background:var(--surface)}
+.mode{padding:24px;display:grid;gap:14px;align-content:start;min-width:0}
+.mode+.mode{border-left:1px dashed var(--seam)}
+.mode ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px;line-height:24px}
+
+/* badge */
+.badges{display:grid;gap:10px;margin-top:24px;justify-items:start}
+.badges svg{max-width:100%;height:auto}
+.report .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--soft)}
+.report .kv div{padding:12px 16px;display:grid;gap:2px}
+.report .kv div+div{border-left:1px solid var(--soft)}
+.report .kv b{font-size:20px;line-height:26px}
+
+/* get started */
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--thread)}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--soft)}
+.steps .n{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.steps b{display:block;font-size:18px;line-height:26px}
+
+/* footer */
+.hem{height:14px;background:var(--red);border-top:1px solid var(--thread)}
+footer{background:var(--felt)}
+footer .in{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px;padding-block:32px 40px;font-size:15px;line-height:24px}
+footer h5{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:1000px){
+  .path{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .path li:nth-child(4){border-right:0}
+  .path li:nth-child(-n+4){border-bottom:1px dashed var(--seam)}
+}
+@media (max-width:860px){
+  .hero .in,.problem .in,.split,.split.rev,.pair,.modes,.dia{grid-template-columns:1fr}
+  .pair .panel+.panel{border-left:1px solid var(--thread);border-top:0}
+  .mode+.mode{border-left:0;border-top:1px dashed var(--seam)}
+  .wire{height:28px}.wire::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--thread)}
+  h1{font-size:44px;line-height:48px}
+  h2{font-size:28px;line-height:36px}
+  section{padding-block:56px}
+  footer .in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .plans thead{display:none}
+  .plans,.plans tbody,.plans tr,.plans td{display:block;width:100%}
+  .plans tr{padding:12px 16px;border-bottom:1px solid var(--soft);display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+  .plans td{height:auto;padding:0;border:0}
+  .plans td.r{text-align:left}
+  .plans td.att{display:none}
+  .plans tr.needs{background:linear-gradient(var(--ochre) 50%,transparent 0) 4px 0/1.5px 8px repeat-y}
+  .plans tr.needs td:first-child{background:none}
+  .report .kv{grid-template-columns:1fr}
+  .report .kv div+div{border-left:0;border-top:1px solid var(--soft)}
+}
+@media (max-width:520px){
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path li{border-right:1px dashed var(--seam);border-bottom:1px dashed var(--seam)}
+  .path li:nth-child(2n){border-right:0}
+  .path li:nth-last-child(-n+2){border-bottom:0}
+  .port{grid-template-columns:1fr;gap:6px}
+  footer .in{grid-template-columns:1fr}
+  .core ul{grid-template-columns:1fr}
+}
+</style><style>
+.fh .in{padding-block:64px 48px;display:grid;gap:20px}
+.lic{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface);margin-top:12px}
+.lic > div{padding:16px 20px;display:grid;gap:6px;align-content:start;min-width:0}
+.lic > div+div{border-left:1px dashed var(--seam)}
+.lic b{font-size:18px}
+.lic .tag,.who .draftnote{justify-self:start}
+.tag{display:inline-flex;align-items:center;height:24px;padding:0 8px;border:1px solid var(--thread);font:500 13px/1 var(--mono);font-variant-ligatures:none;white-space:nowrap;background:var(--surface)}
+.tag.sa{border-color:var(--seam);color:var(--muted)}
+.tag.nd{border-color:var(--seam);color:var(--muted);font-family:var(--sans);font-weight:600}
+.idx{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:15px;font-weight:600;margin-top:8px}
+.idx a{text-decoration:none;border-bottom:1px solid var(--seam)}
+.idx a:hover{border-bottom-color:var(--thread)}
+.comp{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:40px;padding-block:40px;border-top:1px solid var(--soft)}
+.comp:first-of-type{border-top:1px solid var(--thread)}
+.comp .who{display:grid;gap:10px;align-content:start}
+.comp .who h2{font-size:28px;line-height:34px}
+.comp .who .k{font-family:var(--mono);font-variant-ligatures:none;font-size:13px;color:var(--muted)}
+.comp .tags{display:flex;flex-wrap:wrap;gap:8px}
+.feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.feat li{padding:10px 0;border-bottom:1px solid var(--soft);font-size:16px;line-height:24px}
+.feat b{display:block;font-size:16px}
+.feat span{color:var(--muted)}
+.draftnote{font-size:13px;line-height:18px;color:var(--muted);border-left:2px solid var(--seam);padding-left:10px}
+@media (max-width:860px){.comp{grid-template-columns:1fr;gap:20px}.lic{grid-template-columns:1fr}.lic > div+div{border-left:0;border-top:1px dashed var(--seam)}}
+@media (max-width:600px){.feat{grid-template-columns:1fr}}
+</style>
+<style>
+.devnote{background:var(--felt-deep);border-bottom:1px dashed var(--seam);font-size:15px;line-height:22px}
+.devnote .in{padding-block:8px}
+</style>
+</head>
+<body>
+<div class="devnote" role="note"><div class="in"><b>Pumi is under development.</b> These pages describe Pumi as it is designed, and many of its features are not built yet.</div></div>
+<header class="top"><div class="in">
+  <a class="brand" href="/" aria-label="Pumi home"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/><ellipse cx="146.8" cy="114.2" rx="7" ry="4.4" transform="rotate(18 146.8 114.2)" fill="#2B2F33"/></g><path d="M198 130 Q210 148 198 166" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/><path d="M213 118 Q231 148 213 178" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/></svg><span>pumi</span></a>
+  <nav aria-label="Main"><a href="#top" aria-current="page" style="text-decoration:underline">Features</a><a href="/architects">For architects</a><a href="/#docs">Docs</a><a href="#policy">Profiles</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="/#start">Get started</a></nav>
+</div></header><main id="top">
+<div class="fh"><div class="in">
+  <h1>Features</h1>
+  <p class="lead">Pumi is a set of small parts, each behind a published contract. Here is what each part does, and the license it is under.</p>
+  <div class="lic">
+    <div><span class="tag">Apache-2.0</span><b>Open source</b><span class="muted">The core, the service, the web interface, the API and the adapters the project publishes. Nothing the project adopts may weaken that.</span></div>
+    <div><span class="tag sa">Source-available</span><b>Enterprise features</b><span class="muted">Use and self-host them freely. Only selling them as a hosted service is reserved. They only add to the core and never take from it.</span></div>
+    <div><span class="tag sa">Allowed licenses</span><b>Dependencies</b><span class="muted">Apache-2.0, MIT, BSD, ISC, 0BSD and Zlib, checked in CI on every change. Fonts in the interface are under OFL-1.1.</span></div>
+  </div>
+  <nav class="idx" aria-label="Components"><a href="#cli">Command line</a><a href="#kernel">Kernel</a><a href="#control-plane">Control plane</a><a href="#policy">Policies and profiles</a><a href="#runner">Runner</a><a href="#gateway">Model gateway</a><a href="#ui">Web interface</a><a href="#adapters">Adapters</a><a href="#attestation">Attestation and verification</a><a href="#badge">Badge and report</a><a href="#api">Schemas and API</a><a href="#marketplace">Profile marketplace</a><a href="#enterprise">Enterprise features</a></nav>
+</div></div>
+<div class="in"><div class="comp" id="cli"><div class="who"><span class="k">pumi</span><h2>Command line</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>Runs on your laptop</b><span><code class="nolig">pumi run</code> runs every plan of a clone in one process, with no service to install.</span></li><li><b>Status at a glance</b><span><code class="nolig">pumi status</code> lists plans that need you first, then running, waiting and ended plans.</span></li><li><b>Answer from the terminal</b><span><code class="nolig">pumi answer</code> answers a question and the plan resumes.</span></li><li><b>Cancel at any time</b><span><code class="nolig">pumi cancel</code> ends a plan at once and stops its running work.</span></li><li><b>Verify any repository</b><span><code class="nolig">pumi verify</code> checks the attestations on a branch and prints the same JSON as the badge service.</span></li><li><b>Works offline</b><span>The log is kept beside the clone, and the public policies come with the release.</span></li></ul></div><div class="comp" id="kernel"><div class="who"><span class="k">pumi-kernel</span><h2>Kernel</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>One workflow for every change</b><span>Spec, planning, review, implementing, checking, the gates, approval and merge, as a statechart built into the release.</span></li><li><b>Retries, then a person</b><span>A failed gate sends the work back up to the profile's attempts, then asks a person.</span></li><li><b>Tracks and dependencies</b><span>Plans in a track run in their declared order. Independent plans run in parallel, up to the profile's limit.</span></li><li><b>Critical path first</b><span>Ready plans start in order of estimated time, so long chains start early.</span></li><li><b>Restarts without repeating work</b><span>The kernel rebuilds each plan from the log and recovers work that was in progress when it stopped.</span></li><li><b>Capacity on leases</b><span>Slots and work are leased with timeouts, so a lost process returns its work to the pool.</span></li></ul></div><div class="comp" id="control-plane"><div class="who"><span class="k">pumi-server</span><h2>Control plane</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>One log of everything</b><span>Every event of every plan, in order, with its cause. Query and subscribe from any client.</span></li><li><b>Every decision recorded</b><span>Each gate decision is stored with the facts and the policy it rested on.</span></li><li><b>Embedded or a service</b><span>The same library runs in-process with a local file log, or as a service with identities and roles.</span></li><li><b>Overrides with reasons</b><span>A person may override a settable gate for one tree, with a required reason. Invariants cannot be overridden.</span></li><li><b>Outside checks</b><span>Results of your CI and other checks are taken in as facts, and a profile can require them.</span></li><li><b>Your data stays with you</b><span>The full decision log stays in your control plane. Sending aggregate counts is opt-in.</span></li></ul></div><div class="comp" id="policy"><div class="who"><span class="k">Cedar policy sets</span><h2>Policies and profiles</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div><p class="draftnote">Decided: Cedar policies and the core invariants are in the core repository (Apache-2.0). The license of the separate repository for official profiles and public policies is not decided.</p></div><ul class="feat"><li><b>Gates as policy</b><span>Each gate is a Cedar policy over recorded facts. Cedar denies by default, so a missing fact stops the plan.</span></li><li><b>Core invariants</b><span>VERIFY passes, protected paths are untouched, caps hold, and only people approve. No profile can loosen them.</span></li><li><b>Profiles</b><span>Set each gate to enforce, warn or skip, with attempts, budgets, reviewers and parallelism.</span></li><li><b>A ratchet on strictness</b><span>Tightening a gate is free. Loosening one must pass the gate at its current strictness.</span></li><li><b>Hard caps</b><span>Limits on tokens, cost and time sit under every profile, set by you when you adopt Pumi.</span></li><li><b>Three layers</b><span>Public, organization and project policy sets, pinned by digest in a lock file. A lower layer can only tighten.</span></li></ul></div><div class="comp" id="runner"><div class="who"><span class="k">pumi-runner</span><h2>Runner</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>Pulls its work</b><span>A runner connects out and claims work, so it needs no inbound ports. Run it in your network or rent one.</span></li><li><b>A fresh workspace every time</b><span>Each run starts from the approved tree in a container from your devcontainer image, and nothing persists.</span></li><li><b>No secrets on the runner</b><span>Credentials are short-lived and scoped to one run. Model calls go through the gateway with a token.</span></li><li><b>Confinement checked outside the agent</b><span>A file written outside the plan's paths fails the run before its result is recorded.</span></li><li><b>Live logs, masked</b><span>Output streams to the UI and the CLI, with credential values masked.</span></li><li><b>Stops cleanly</b><span>A cancelled or over-time run gets a grace period to save its output, then stops.</span></li></ul></div><div class="comp" id="gateway"><div class="who"><span class="k">pumi-gateway</span><h2>Model gateway</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>Your providers, unchanged</b><span>A pass-through proxy, so prompt caching, extended thinking and tool formats keep working.</span></li><li><b>Models by role</b><span>Map roles such as frontier and fast to the provider and model you choose.</span></li><li><b>Caps on every call</b><span>A call is refused once the run's token or cost cap is reached.</span></li><li><b>Comparable cost</b><span>Usage is priced from a published price table, so costs compare across providers and plans.</span></li><li><b>Local models</b><span>Offload work to local models through MCP, measured in the same place.</span></li><li><b>Private by default</b><span>Prompts and responses are not stored unless a project turns it on.</span></li></ul></div><div class="comp" id="ui"><div class="who"><span class="k">In pumi-server</span><h2>Web interface</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span><span class="tag sa">Fonts: OFL-1.1</span></div></div><ul class="feat"><li><b>Plans that need you, first</b><span>One table of every plan, ordered by what needs a person.</span></li><li><b>Questions you can answer</b><span>Each escalation shows the plan, where it stopped and the question, with the answer field open.</span></li><li><b>A timeline of each plan</b><span>Every state change, result, verdict and answer, with links to the logs.</span></li><li><b>Budgets as an account</b><span>Each plan shows what it spent against its budget.</span></li><li><b>Live logs</b><span>Follow a running log, search it, and load the end of a long log first.</span></li><li><b>Light and dark</b><span>Both themes meet WCAG 2 AA contrast, and status never relies on color alone.</span></li></ul></div><div class="comp" id="adapters"><div class="who"><span class="k">One repository each</span><h2>Adapters</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div><p class="draftnote">Decided: adapters the project publishes are Apache-2.0. Adapters others write carry their authors' licenses.</p></div><ul class="feat"><li><b>Harness</b><span>Claude Code, through <span class="mono nolig">getpumi/adapter-claude-code</span>. Each harness gets an adapter of its own.</span></li><li><b>Specs</b><span>OpenSpec, behind Pumi's own spec model, so another spec format can be added.</span></li><li><b>Forge</b><span>Merges through your forge's API and reports approval as a required status check.</span></li><li><b>Metrics</b><span>Code metrics such as complexity, coupling and coverage feed the coupling and size budgets.</span></li><li><b>A published contract</b><span>An adapter is a separate program that reads JSON and writes JSON. Write one in any language.</span></li><li><b>Pinned</b><span>Adapters are installed through the CLI or the UI and pinned like any dependency.</span></li></ul></div><div class="comp" id="attestation"><div class="who"><span class="k">In the core</span><h2>Attestation and verification</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>A record in every merge</b><span>The merge commit carries <span class="mono nolig">Pumi-</span> trailers: the decision, the approved tree and the log position.</span></li><li><b>Trunk check</b><span>Confirms the tree that landed is the tree that was approved, and flags commits that landed without a record.</span></li><li><b>Signed</b><span>Attestations are signed with Sigstore keyless signing, in the open-source core.</span></li><li><b>Checkable by anyone</b><span><code class="nolig">pumi verify</code> needs only a clone.</span></li></ul></div><div class="comp" id="badge"><div class="who"><span class="k">Badge service</span><h2>Badge and report</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>A badge nobody edits</b><span>Drawn by the service from your main branch, with the profile and the share of attested commits.</span></li><li><b>A public report</b><span>Profile settings, gate outcomes and coverage over time, in totals only.</span></li><li><b>Opt-in</b><span>Nothing is published until you turn it on. The same code ships with the self-hosted service.</span></li><li><b>Free for public repositories</b><span>The project runs the badge service for public repositories.</span></li></ul></div><div class="comp" id="api"><div class="who"><span class="k">getpumi.dev/pumi/api</span><h2>Schemas and API</h2><div class="tags"><span class="tag">Apache-2.0</span><span class="tag">Open source</span></div></div><ul class="feat"><li><b>One protobuf schema</b><span>The control plane and runner services, event types and facts, served as gRPC, gRPC-Web and JSON over HTTP.</span></li><li><b>Stable for adapters</b><span>Tagged on its own and checked for breaking changes in CI.</span></li><li><b>JSON Schemas</b><span>A JSON Schema of each output message, for adapters in any language.</span></li><li><b>Few dependencies</b><span>Its third-party modules are on a reviewed allowlist, because every adapter imports it.</span></li></ul></div><div class="comp" id="marketplace"><div class="who"><span class="k">Community profiles</span><h2>Profile marketplace</h2><div class="tags"><span class="tag nd">License not decided</span></div><p class="draftnote">Not decided: the marketplace comes after v1, and its license has not been chosen.</p></div><ul class="feat"><li><b>Profiles from the community</b><span>Browse published profile sets and the policies they carry.</span></li><li><b>Measured, not rated</b><span>Each profile shows lead time, cost, interventions and rework as distributions, with sample sizes.</span></li><li><b>Compare like with like</b><span>Filter by language, project size, team size, harness and model.</span></li><li><b>Private by design</b><span>A metric is shown only once enough adopters contribute that none can be identified.</span></li></ul></div><div class="comp" id="enterprise"><div class="who"><span class="k">For organizations</span><h2>Enterprise features</h2><div class="tags"><span class="tag sa">Source-available</span></div><p class="draftnote">Decided: source-available, under a license that lets anyone use and self-host them but stops third parties from selling them as a hosted service. The license is not chosen; the Functional Source License (Apache-2.0 after two years) is the leading candidate. The feature list is not decided.</p></div><ul class="feat"><li><b>Organization keys</b><span>Manage the keys that sign your attestations across teams.</span></li><li><b>Tenant isolation</b><span>Separate teams and projects on one service.</span></li><li><b>Controls against tampering</b><span>Protect organization policy sets in teams.</span></li><li><b>Nothing taken from the core</b><span>Enterprise features only add. Nothing ever moves from the open-source core into them.</span></li></ul></div></div>
+</main>
+<!-- 12 footer -->
+<div class="hem" aria-hidden="true"></div>
+<footer><div class="in">
+  <div style="display:grid;gap:8px">
+    <span style="font-weight:700;font-size:18px">pumi</span>
+    <span class="muted">Open source under the Apache License 2.0. Named after the pumi, a herding dog from the hills of western Hungary.</span>
+  </div>
+  <div><h5>Product</h5><ul><li><a href="/#docs">Docs</a></li><li><a href="/#profiles">Profiles</a></li><li><a href="/#start">Get started</a></li></ul></div>
+  <div><h5>Project</h5><ul><li><a href="https://github.com/getpumi/pumi">Source</a></li><li><a href="https://github.com/getpumi/design">Design</a></li><li><a href="https://github.com/getpumi">GitHub</a></li></ul></div>
+  <div><h5>Community</h5><ul><li><a href="https://github.com/getpumi">Contributing</a></li><li><a href="https://github.com/getpumi">Code of conduct</a></li><li><a href="https://github.com/getpumi">Security</a></li></ul></div>
+</div></footer>
+
+
+</body></html>
