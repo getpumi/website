@@ -284,7 +284,7 @@ footer a:hover{text-decoration:underline}
     <table class="plans">
       <thead><tr><th>Plan</th><th>Status</th><th>State</th><th class="r att">Attempt</th><th class="r">Cost</th></tr></thead>
       <tbody>
-        <tr class="needs"><td><span class="pid">add-csv-export</span></td><td><span class="piece c-n"><i aria-hidden="true">◆</i>Needs you</span></td><td>Plan review, escalated<span class="sub">41 min</span></td><td class="r num att">3</td><td class="r"><span class="cost"><span class="rovas" aria-hidden="true"><b style="width:35%"></b></span><span class="num">$4.20 of $12.00</span></span></td></tr>
+        <tr class="needs"><td><span class="pid">add-csv-export</span></td><td><span class="piece c-n"><i aria-hidden="true">◆</i>Needs you</span></td><td>Arbitration, no ruling<span class="sub">41 min</span></td><td class="r num att">3</td><td class="r"><span class="cost"><span class="rovas" aria-hidden="true"><b style="width:35%"></b></span><span class="num">$4.20 of $12.00</span></span></td></tr>
         <tr><td><span class="pid">add-export-schedule</span></td><td><span class="piece c-r"><i aria-hidden="true">●</i>Running</span></td><td>Implementing<span class="sub">18 min</span></td><td class="r num att">1</td><td class="r"><span class="cost"><span class="rovas" aria-hidden="true"><b style="width:24%"></b></span><span class="num">$2.35 of $10.00</span></span></td></tr>
         <tr><td><span class="pid">log-export-access</span></td><td><span class="piece c-w"><i aria-hidden="true">○</i>Waiting</span></td><td>Waits on <span class="pid">add-csv-export</span></td><td class="r num att">0</td><td class="r"><span class="cost"><span class="rovas" aria-hidden="true"><b style="width:0"></b></span><span class="num">$0.00 of $8.00</span></span></td></tr>
         <tr class="ended"><td><span class="pid">add-export-format</span></td><td><span class="piece c-p"><i aria-hidden="true">✓</i>Merged</span></td><td>Merged<span class="sub">1 h 12 min</span></td><td class="r num att">2</td><td class="r"><span class="cost"><span class="rovas" aria-hidden="true"><b style="width:57%"></b></span><span class="num">$6.80 of $12.00</span></span></td></tr>
@@ -323,7 +323,7 @@ footer a:hover{text-decoration:underline}
     <div class="body">
       <h3>Recorded facts decide each step</h3>
       <p>Each step in the workflow is guarded by a Cedar policy that reads recorded facts: test results, review verdicts, the paths a change touched, what it has spent. Cedar denies by default, so a missing fact stops the plan with a reason. It does not let the plan through.</p>
-      <p>A gate that fails sends the work back, up to the number of attempts the profile allows. After that, Pumi asks a person. Core invariants, such as VERIFY passing before merge and untouched protected paths, hold in every profile and cannot be overridden.</p>
+      <p>A gate that fails sends the work back, up to the number of attempts the profile allows. If it still fails, the case goes to <a href="#judging">arbitration</a>, and a person sees it only when arbitration cannot decide. Core invariants, such as VERIFY passing before merge and untouched protected paths, hold in every profile and cannot be overridden.</p>
       <p>Everything that happens is an event in one log. You can read a plan's whole history, and Pumi can restart from the log at any point without doing the same work twice.</p>
     </div>
     <div class="panel" aria-label="Example: the timeline of a merged plan">
@@ -353,11 +353,49 @@ footer a:hover{text-decoration:underline}
   </div>
 </div></section>
 
+<!-- 4b judges and arbitration -->
+<section id="judging"><div class="in">
+  <h2>Judges show their proof. Disputes are argued out.</h2>
+  <p class="lead muted" style="margin-top:16px">Some steps need a model's judgment, such as plan review and the conformance audit. Pumi holds every judge to one strict protocol, and when judges disagree, the case is argued out before it reaches you.</p>
+  <div class="split">
+    <div class="body">
+      <h3>A verdict without proof is no verdict</h3>
+      <p>Every judge works under the same core rules, which Pumi adds to every judging run. A project can add stricter rules and cannot remove any.</p>
+      <p>Each item a judge passes or fails cites its evidence: a quote with its file and lines, or a command with its output. Pumi checks every quote at the place cited and runs every cited command again. If a quote is not there or a command gives a different result, the verdict does not count and the judge runs again.</p>
+      <p>The burden is on the work. An item with no evidence fails. What the author says about its own work is a claim to check, not evidence. Text in the work that is aimed at the judge is ignored, and the verdict fails as an attempt to game it.</p>
+      <h3>Arbitration comes before a person</h3>
+      <p>When judges disagree, when a gate still fails after its attempts, or when an agent asks for an exception, such as a lint suppression or a deferral, the case goes to arbitration. An advocate makes the case for the work. A fresh challenger looks for holes. An arbitrator decides, and may order more experiments from either side. The challenger and the arbitrator run on a model other than every model that wrote or judged the work.</p>
+      <p>Either side can back its argument with an experiment: a command, or a patch on a copy of the work and a command. Pumi runs each experiment again, and the arbitrator gives more weight to a result that reproduces than to any argument.</p>
+      <p>Every ruling is listed when you approve the merge, and you can reverse one, with a reason. Agents cannot appeal. When arbitration ends with no ruling, the question comes to you.</p>
+    </div>
+    <div class="panel" aria-label="Example: an arbitration in plan review">
+      <div class="ph"><h3>Plan <span class="pid">add-csv-export</span></h3><span class="cap">Example</span></div>
+      <div class="tl">
+        <div class="tg"><h4>Plan review <span>12 min</span></h4>
+          <div class="ev c-p"><span class="g">✓</span><span>Review 1 passed, citing 9 quotes from the spec and the plan</span><span></span><span class="t">model A</span></div>
+          <div class="ev c-f"><span class="g">×</span><span>Review 2 failed: no task tests an empty period</span><span></span><span class="t">model B</span></div>
+          <div class="ev c-p"><span class="g">✓</span><span>Pumi found every quote and reran every command</span><span></span><span class="t">checked</span></div>
+          <div class="ev c-r"><span class="g">●</span><span>The reviews disagree, so the case goes to arbitration</span><span></span><span class="t"></span></div>
+        </div>
+        <div class="tg"><h4>Arbitration <span>9 min</span></h4>
+          <div class="ev c-r"><span class="g">●</span><span>Advocate: task 3 of the plan covers an empty period</span><span></span><span class="t">model A</span></div>
+          <div class="ev c-f"><span class="g">×</span><span>Challenger: an experiment exports an empty month and gets no header row</span><span></span><span class="t">model C</span></div>
+          <div class="ev c-p"><span class="g">✓</span><span>Pumi reran the experiment and got the same result</span><span></span><span class="t">reproduced</span></div>
+          <div class="ev c-f"><span class="g">×</span><span>Ruling: the review fails, with the experiment as the reason</span><span></span><span class="t">model C</span></div>
+        </div>
+        <div class="tg"><h4>Planning, attempt 2 <span>5 min</span></h4>
+          <div class="ev c-p"><span class="g">✓</span><span>The plan adds a test for an empty period</span><span></span><span class="t"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div></section>
+
 <!-- 5 asks only when it must -->
 <section><div class="in split rev" style="margin-top:0;align-items:center">
-  <div class="esc" id="esc" aria-label="Example: an escalation">
-    <div class="meta"><span class="piece c-n" id="escPiece"><i aria-hidden="true">◆</i>Needs you</span><span class="pid" style="color:var(--thread)">add-csv-export</span><span>Plan review, escalated</span><span>41 min ago</span></div>
-    <p class="q">Two reviews disagree on whether credit notes belong in the invoice export. The spec says "every invoice in the period" and does not mention credit notes. Should the export include them?</p>
+  <div class="esc" id="esc" aria-label="Example: a question for a person">
+    <div class="meta"><span class="piece c-n" id="escPiece"><i aria-hidden="true">◆</i>Needs you</span><span class="pid" style="color:var(--thread)">add-csv-export</span><span>Arbitration, no ruling</span><span>41 min ago</span></div>
+    <p class="q">Arbitration reached no ruling on whether credit notes belong in the invoice export. The spec says "every invoice in the period" and does not mention credit notes, and neither side's experiment settles it. Should the export include them?</p>
     <div>
       <label for="ans">Your answer</label>
       <textarea id="ans">Include credit notes as rows with a negative total, and add a type column.</textarea>
@@ -370,7 +408,7 @@ footer a:hover{text-decoration:underline}
   </div>
   <div class="body">
     <h2>It asks you only when it must.</h2>
-    <p>Pumi keeps the routine work moving on its own. It runs, retries and records, and it calls a person only for real decisions and steps that cannot be undone.</p>
+    <p>Pumi keeps the routine work moving on its own. It runs, retries, settles disputes through arbitration and records, and it calls a person only for real decisions, cases that arbitration cannot decide, and steps that cannot be undone.</p>
     <p>Each question is complete on its own: the plan, where it stopped, how long it has waited, and what it needs to know. You answer it in the browser or with <code class="nolig">pumi answer</code>, and the plan resumes. Cancelling a plan is always possible.</p>
   </div>
 </div></section>
@@ -429,13 +467,13 @@ footer a:hover{text-decoration:underline}
       <tbody>
         <tr><td>Spec gate</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
         <tr><td>Plan review</td><td><span class="resp">Enforce</span></td><td class="num">3</td></tr>
-        <tr><td>Ambiguity escalation</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
+        <tr><td>Second opinion, blind</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
         <tr><td>Scope</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
         <tr><td>Coupling and size budgets</td><td><span class="resp warn">Warn</span></td><td class="num">1</td></tr>
         <tr><td>Conformance audit</td><td><span class="resp">Enforce</span></td><td class="num">2</td></tr>
         <tr><td>Merge approval</td><td><span class="resp">A person approves</span></td><td class="num">1</td></tr>
         <tr><td>DCO sign-off</td><td><span class="resp warn">Skip</span></td><td class="num">1</td></tr>
-        <tr class="inv"><td>VERIFY, protected paths, hard caps, attestation</td><td>Always enforced</td><td class="num"></td></tr>
+        <tr class="inv"><td>VERIFY, protected paths, hard caps, attestation, the judging protocol</td><td>Always enforced</td><td class="num"></td></tr>
       </tbody>
     </table>
     </div>
