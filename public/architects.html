@@ -12,26 +12,26 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap">
 <style>
-/* Layout: Carbon 16-column grid at 1184px, 8px spacing steps; szűr surface (felt ground, thread outlines, sewn pieces, one red hem). brand/ui.md, 0210-0224. */
+/* Layout: Carbon 16-column grid at 1184px, 8px spacing steps; szűr surface (felt ground, thread outlines, sewn pieces, one red hem). brand/ui.md, 0210-0224 and 0500-0503. */
 :root{
-  --felt:#F6F4EE; --felt-deep:#ECE8DE; --surface:#FFFFFF; --hover:#EFECE4;
-  --thread:#1D1C1A; --muted:#5C5850; --seam:#8A857A; --soft:#DCD7CB;
-  --bar:#1D1C1A; --bar-ink:#F6F4EE; --bar-muted:#B8B3A8;
-  --red:#A8281E; --ochre:#7F5300; --blue:#1F5FBF; --green:#1C7329; --quiet:#5C5850; --on-piece:#FFFFFF;
-  --t-ochre:#E2A84A; --t-blue:#6FA4F2; --t-green:#5DC46B; --t-red:#EE7A6C;
+  --felt:#F1ECE0; --felt-deep:#E6DFCF; --surface:#FAF7F0; --hover:#EAE3D3;
+  --thread:#26231E; --muted:#615A4E; --seam:#857D6E; --soft:#DDD5C4;
+  --bar:#26231E; --bar-ink:#F1ECE0; --bar-muted:#B8B3A8;
+  --red:#9A3226; --ochre:#77520F; --blue:#2F5690; --green:#2C6B33; --quiet:#615A4E; --on-piece:#FAF7F0;
+  --t-ochre:#D9A651; --t-blue:#7EA3D6; --t-green:#74B57A; --t-red:#E08272;
   --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
   --mono:"Fira Code", ui-monospace, Menlo, Consolas, monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --felt:#1A1917; --felt-deep:#131211; --surface:#23211E; --hover:#2C2A26;
-  --thread:#EFECE5; --muted:#ABA69B; --seam:#7D786E; --soft:#36332E;
-  --bar:#0E0D0C; --bar-ink:#EFECE5; --bar-muted:#ABA69B;
-  --red:#EE7A6C; --ochre:#E2A84A; --blue:#6FA4F2; --green:#5DC46B; --quiet:#ABA69B; --on-piece:#1A1917; color-scheme:dark}}
+  --felt:#1C1A17; --felt-deep:#151412; --surface:#25221E; --hover:#2E2B26;
+  --thread:#E9E3D6; --muted:#A9A193; --seam:#7E776B; --soft:#38342D;
+  --bar:#0F0E0C; --bar-ink:#E9E3D6; --bar-muted:#A9A193;
+  --red:#E08272; --ochre:#D9A651; --blue:#7EA3D6; --green:#74B57A; --quiet:#A9A193; --on-piece:#1C1A17; color-scheme:dark}}
 :root[data-theme="dark"]{
-  --felt:#1A1917; --felt-deep:#131211; --surface:#23211E; --hover:#2C2A26;
-  --thread:#EFECE5; --muted:#ABA69B; --seam:#7D786E; --soft:#36332E;
-  --bar:#0E0D0C; --bar-ink:#EFECE5; --bar-muted:#ABA69B;
-  --red:#EE7A6C; --ochre:#E2A84A; --blue:#6FA4F2; --green:#5DC46B; --quiet:#ABA69B; --on-piece:#1A1917; color-scheme:dark}
+  --felt:#1C1A17; --felt-deep:#151412; --surface:#25221E; --hover:#2E2B26;
+  --thread:#E9E3D6; --muted:#A9A193; --seam:#7E776B; --soft:#38342D;
+  --bar:#0F0E0C; --bar-ink:#E9E3D6; --bar-muted:#A9A193;
+  --red:#E08272; --ochre:#D9A651; --blue:#7EA3D6; --green:#74B57A; --quiet:#A9A193; --on-piece:#1C1A17; color-scheme:dark}
 
 *{box-sizing:border-box}
 body{background:var(--felt);color:var(--thread);font-family:var(--sans);font-size:17px;line-height:26px}
@@ -52,7 +52,7 @@ a{color:inherit}
 .brand svg{width:34px;height:34px}
 .top nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
 .top nav a{text-decoration:none;font-size:15px;font-weight:600;padding:0 12px;height:40px;display:inline-flex;align-items:center}
-.top nav a:hover{background:#2C2A26}
+.top nav a:hover{background:#2E2B26}
 .top nav a.cta{border:1px solid var(--bar-ink);margin-left:8px}
 .top :focus-visible{outline-color:var(--bar-ink)}
 
@@ -112,7 +112,7 @@ th.r,td.r{text-align:right}
 .plans tr.ended td{color:var(--muted)}
 .pid{font-family:var(--mono);font-variant-ligatures:none;font-size:14px;white-space:nowrap}
 .hero .att{display:none}
-.hero .rovas{width:56px}
+.hero .rovas{width:auto}
 .hero td,.hero th{padding-left:10px;padding-right:10px}
 .sub{display:block;font-size:13px;color:var(--muted);line-height:18px}
 
@@ -324,6 +324,39 @@ footer a:hover{text-decoration:underline}
 <style>
 .devnote{background:var(--felt-deep);border-bottom:1px dashed var(--seam);font-size:15px;line-height:22px}
 .devnote .in{padding-block:8px}
+
+/* Weathered but well kept (decisions 0500 to 0503): hand-cut corners, double-rule headers, the rovás stick.
+   Cut layers are drawn by the script at the end of the page; without it, edges stay square. */
+.piece{clip-path:polygon(5px 0,calc(100% - 2px) 0,100% 2px,100% calc(100% - 4px),calc(100% - 4px) 100%,1px 100%,0 calc(100% - 1px),0 5px)}
+th{border-bottom:3px double var(--thread);background:transparent;color:var(--thread)}
+.rovas{display:block;width:auto;height:auto;border:0;background:none;flex:none}
+.rovas::after{content:none}
+.panel,.esc,.path,.modes,.ports{--cx-fill:var(--surface);--cx-edge:var(--thread)}
+.term{--cx-fill:var(--bar);--cx-edge:var(--thread)}
+.btn{--cx-fill:var(--surface);--cx-edge:var(--thread)}
+.btn:hover{--cx-fill:var(--hover)}
+.btn.p,.btn.p:hover{--cx-fill:var(--thread)}
+.btn.x{--cx-edge:var(--red)}
+.btn.x.fill{--cx-fill:var(--red)}
+.top nav a.cta{--cx-fill:transparent;--cx-edge:var(--bar-ink)}
+.top nav a.cta:hover{--cx-fill:#2E2B26}
+.top nav a.cta{--cx-ring:var(--bar-ink)}
+.chip{--cx-fill:transparent;--cx-edge:var(--thread)}
+.chip.open{--cx-edge:var(--seam);--cx-dash:3 3}
+.tawrap{display:block;--cx-fill:var(--surface);--cx-edge:var(--seam)}
+.tawrap:hover{--cx-edge:var(--thread)}
+.tawrap.bad{--cx-edge:var(--red);--cx-w:2}
+.tawrap textarea{background:transparent;border-color:transparent}
+.tawrap textarea:focus-visible{outline:none}
+.cutx{background:transparent!important;border-color:transparent!important;isolation:isolate}
+.cutx:not(.esc){position:relative}
+.cutx>svg.cx{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.cutx:focus-visible{outline:none}
+svg.cx .ring{display:none}
+.cutx:focus-visible>svg.cx .ring,.tawrap:focus-within>svg.cx .ring{display:inline}
+.esc.cutx::after{display:none}
+.esc.done>svg.cx .st{display:none}
+@media (max-width:720px){.plans .cost{flex-wrap:wrap;justify-content:flex-start}}
 </style>
 </head>
 <body>
@@ -435,4 +468,26 @@ billing/  inventory/  orders/  contracts/</pre></div></div></div></div></section
 </div></footer>
 
 
+<script>
+/* Hand-cut corners (0502): clockwise from the top left, fixed for each kind of element. */
+(()=>{const P=[11,3,8,2],C=[6,2,4,1],k=Math.SQRT2-1,NS='http://www.w3.org/2000/svg';
+const poly=(w,h,[a,b,c,d],o)=>{const p=[];
+ if(a){p.push([a+o*k,o])}else p.push([o,o]);
+ if(b){p.push([w-b-o*k,o],[w-o,b+o*k])}else p.push([w-o,o]);
+ if(c){p.push([w-o,h-c-o*k],[w-c-o*k,h-o])}else p.push([w-o,h-o]);
+ if(d){p.push([d+o*k,h-o],[o,h-d-o*k])}else p.push([o,h-o]);
+ if(a)p.push([o,a+o*k]);return 'M'+p.map(q=>q.map(v=>v.toFixed(2)).join(' ')).join(' L')+' Z'};
+const draw=(el,cut)=>{let s=el.querySelector(':scope>svg.cx');if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('class','cx');s.setAttribute('aria-hidden','true');el.prepend(s)}
+ const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,bl=parseFloat(cs.borderLeftWidth)||0,w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const sw=parseFloat(cs.getPropertyValue('--cx-w'))||1;
+ s.style.left=-bl+'px';s.style.top=-bw+'px';s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ s.innerHTML=`<path d="${poly(w,h,cut,sw/2)}" style="fill:var(--cx-fill);stroke:var(--cx-edge);stroke-width:${sw};stroke-dasharray:var(--cx-dash,none)"/>`+
+  (el.classList.contains('esc')?`<path class="st" d="${poly(w,h,cut,4.5)}" style="fill:none;stroke:var(--ochre);stroke-width:1.5;stroke-dasharray:5 4"/>`:'')+
+  `<path class="ring" d="${poly(w,h,cut,-3)}" style="fill:none;stroke:var(--cx-ring,var(--thread));stroke-width:2"/>`};
+document.querySelectorAll('textarea').forEach(t=>{const w=document.createElement('span');w.className='tawrap'+(t.classList.contains('bad')?' bad':'');t.before(w);w.append(t)});
+const list=[['.panel,.esc,.path,.modes,.ports,.term,.scen,.without,.aside,.protos,.lic',P],['.btn,.top nav a.cta,.chip,.tawrap,.tag',C]];
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target,e.target._cut)));
+list.forEach(([q,cut])=>document.querySelectorAll(q).forEach(el=>{if(el._cut)return;el._cut=cut;const c0=getComputedStyle(el);if(!c0.getPropertyValue('--cx-fill').trim()){el.style.setProperty('--cx-fill',c0.backgroundColor);el.style.setProperty('--cx-edge',c0.borderTopColor)}el.classList.add('cutx');draw(el,cut);ro.observe(el)}));
+})();
+</script>
 </body></html>
