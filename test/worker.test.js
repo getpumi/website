@@ -19,7 +19,7 @@ const env = {
 
 const get = (path) => worker.fetch(new Request(`https://getpumi.dev${path}`), env);
 
-for (const repo of ["pumi", "adapter-claude-code", "adapter-codex", "adapter-openspec", "adapter-lizard"]) {
+for (const repo of ["pumi", "adapter-claude-code", "adapter-codex", "adapter-openspec", "adapter-lizard", "adapter-github"]) {
   test(`go get of ${repo} gets its go-import tag`, async () => {
     const res = await get(`/${repo}?go-get=1`);
     assert.equal(res.status, 200);
