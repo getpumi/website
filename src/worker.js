@@ -8,7 +8,7 @@
 // website's static assets in public/.
 
 // Add each new Go module's repository here.
-const repos = ["pumi", "adapter-claude-code", "adapter-codex", "adapter-openspec", "adapter-lizard"];
+const repos = ["pumi", "adapter-claude-code", "adapter-codex", "adapter-openspec", "adapter-lizard", "adapter-github"];
 
 export default {
   async fetch(request, env) {
