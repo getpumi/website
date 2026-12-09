@@ -99,6 +99,13 @@ p{margin:0}
 /* hero */
 .hero .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:72px 80px}
 .hero .lead{margin-top:24px}
+.doors{display:grid;margin-top:32px;border:1px solid var(--thread);background:var(--surface)}
+.doors a{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:12px 16px 12px 20px;color:var(--thread);text-decoration:none;position:relative}
+.doors a+a{border-top:1px dashed var(--seam)}
+.doors a:hover{background:var(--hover)}
+.doors .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.doors b{font-size:17px;line-height:24px;grid-column:1}
+.doors .ar{grid-column:2;grid-row:1/span 2;align-self:center;font-family:var(--mono);font-size:18px;color:var(--muted)}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
 
 /* plan table */
@@ -299,7 +306,7 @@ svg.cx .ring{display:none}
 <div class="devnote" role="note"><div class="in"><b>Pumi is under development.</b> These pages describe Pumi as it is designed, and many of its features are not built yet.</div></div>
 <header class="top"><div class="in">
   <a class="brand" href="#top" aria-label="Pumi home"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/><ellipse cx="146.8" cy="114.2" rx="7" ry="4.4" transform="rotate(18 146.8 114.2)" fill="#2B2F33"/></g><path d="M198 130 Q210 148 198 166" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/><path d="M213 118 Q231 148 213 178" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/></svg><span>pumi</span></a>
-  <nav aria-label="Main"><a href="/features">Features</a><a href="/architects">For architects</a><a href="#docs">Docs</a><a href="#profiles">Profiles</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="#start">Get started</a></nav>
+  <nav aria-label="Main"><a href="/features">Features</a><a href="/architects">For architects</a><a href="/leads">For leads</a><a href="#docs">Docs</a><a href="#profiles">Profiles</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="#start">Get started</a></nav>
 </div></header>
 
 <main id="top">
@@ -310,6 +317,11 @@ svg.cx .ring{display:none}
     <h1>Keep the cost of change flat.</h1>
     <p class="lead">Coding agents write working code fast, and they quietly pile up technical debt until every change is slow and expensive. Pumi takes each change from a spec through gates that the agent who wrote it cannot pass for itself, and every merge carries a record of why it was allowed.</p>
     <div class="ctas"><a class="btn p lg" href="#start">Get started</a><a class="btn lg" href="#docs">Read the docs</a></div>
+    <nav class="doors" aria-label="Read for your role">
+      <a href="#direction"><span class="k">I write the code</span><b>How a change goes through Pumi</b><span class="ar" aria-hidden="true">↓</span></a>
+      <a href="/architects"><span class="k">I own the architecture</span><b>How Pumi holds every change to your design</b><span class="ar" aria-hidden="true">→</span></a>
+      <a href="/leads"><span class="k">I lead the team</span><b>Cost, strictness and the record of every merge</b><span class="ar" aria-hidden="true">→</span></a>
+    </nav>
   </div>
   <div class="panel" aria-label="Example: the plans of one track">
     <div class="ph"><h3>Track <span class="pid">invoice-export</span></h3><span class="cap">Example</span></div>
@@ -328,7 +340,7 @@ svg.cx .ring{display:none}
 </div></div>
 
 <!-- 3 problem -->
-<section class="problem"><div class="in">
+<section class="problem" id="direction"><div class="in">
   <h2>You set the direction. Pumi keeps every change on course.</h2>
   <div class="body">
     <p class="lead">You set the direction in a spec. Pumi keeps every change on that path. It checks the agents' work instead of trusting it, turns back work that strays, keeps the rest moving, and calls you only for the decisions that are yours.</p>
@@ -686,7 +698,7 @@ const draw=(el,cut)=>{let s=el.querySelector(':scope>svg.cx');if(!s){s=document.
   (el.classList.contains('esc')?`<path class="st" d="${poly(w,h,cut,4.5)}" style="fill:none;stroke:var(--ochre);stroke-width:1.5;stroke-dasharray:5 4"/>`:'')+
   `<path class="ring" d="${poly(w,h,cut,-3)}" style="fill:none;stroke:var(--cx-ring,var(--thread));stroke-width:2"/>`};
 document.querySelectorAll('textarea').forEach(t=>{const w=document.createElement('span');w.className='tawrap'+(t.classList.contains('bad')?' bad':'');t.before(w);w.append(t)});
-const list=[['.panel,.esc,.path,.modes,.ports,.term,.scen,.without,.aside,.protos,.lic',P],['.btn,.top nav a.cta,.chip,.tawrap,.tag',C]];
+const list=[['.doors,.panel,.esc,.path,.modes,.ports,.term,.scen,.without,.aside,.protos,.lic',P],['.btn,.top nav a.cta,.chip,.tawrap,.tag',C]];
 const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target,e.target._cut)));
 list.forEach(([q,cut])=>document.querySelectorAll(q).forEach(el=>{if(el._cut)return;el._cut=cut;const c0=getComputedStyle(el);if(!c0.getPropertyValue('--cx-fill').trim()){el.style.setProperty('--cx-fill',c0.backgroundColor);el.style.setProperty('--cx-edge',c0.borderTopColor)}el.classList.add('cutx');draw(el,cut);ro.observe(el)}));
 })();
