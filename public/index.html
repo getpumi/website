@@ -300,333 +300,86 @@ svg.cx .ring{display:none}
 .esc.cutx::after{display:none}
 .esc.done>svg.cx .st{display:none}
 @media (max-width:720px){.plans .cost{flex-wrap:wrap;justify-content:flex-start}}
+.hero .in.one{display:grid;grid-template-columns:minmax(0,1fr);justify-items:start;gap:0}
+.hero .in.one .lead{max-width:44ch;font-size:22px;line-height:32px}
+.vals{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--thread)}
+.vals li{padding:20px 24px 24px 0;display:grid;gap:8px;align-content:start;border-bottom:1px solid var(--soft)}
+.vals b{font-size:22px;line-height:28px}
+.vals span{color:var(--muted);font-size:17px;line-height:26px;max-width:52ch}
+.doors{grid-template-columns:repeat(3,minmax(0,1fr))}
+.doors a+a{border-top:0;border-left:1px dashed var(--seam)}
+@media (max-width:860px){.vals,.doors{grid-template-columns:1fr}.doors a+a{border-left:0;border-top:1px dashed var(--seam)}}
 </style>
 </head>
 <body>
 <div class="devnote" role="note"><div class="in"><b>Pumi is under development.</b> These pages describe Pumi as it is designed, and many of its features are not built yet.</div></div>
 <header class="top"><div class="in">
-  <a class="brand" href="#top" aria-label="Pumi home"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/><ellipse cx="146.8" cy="114.2" rx="7" ry="4.4" transform="rotate(18 146.8 114.2)" fill="#2B2F33"/></g><path d="M198 130 Q210 148 198 166" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/><path d="M213 118 Q231 148 213 178" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/></svg><span>pumi</span></a>
-  <nav aria-label="Main"><a href="/features">Features</a><a href="/architects">For architects</a><a href="/leads">For leads</a><a href="#docs">Docs</a><a href="#profiles">Profiles</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="#start">Get started</a></nav>
+  <a class="brand" href="/" aria-label="Pumi home"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/><ellipse cx="146.8" cy="114.2" rx="7" ry="4.4" transform="rotate(18 146.8 114.2)" fill="#2B2F33"/></g><path d="M198 130 Q210 148 198 166" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/><path d="M213 118 Q231 148 213 178" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/></svg><span>pumi</span></a>
+  <nav aria-label="Main"><a href="/story">The story</a><a href="/without-pumi">Without Pumi</a><a href="/features">Features</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="/#start">Get started</a></nav>
 </div></header>
 
 <main id="top">
 
-<!-- 2 hero -->
-<div class="hero"><div class="in">
-  <div>
-    <h1>Keep the cost of change flat.</h1>
-    <p class="lead">Coding agents write working code fast, and they quietly pile up technical debt until every change is slow and expensive. Pumi takes each change from a spec through gates that the agent who wrote it cannot pass for itself, and every merge carries a record of why it was allowed.</p>
-    <div class="ctas"><a class="btn p lg" href="#start">Get started</a><a class="btn lg" href="#docs">Read the docs</a></div>
-    <nav class="doors" aria-label="Read for your role">
-      <a href="#direction"><span class="k">I write the code</span><b>How a change goes through Pumi</b><span class="ar" aria-hidden="true">↓</span></a>
-      <a href="/architects"><span class="k">I own the architecture</span><b>How Pumi holds every change to your design</b><span class="ar" aria-hidden="true">→</span></a>
-      <a href="/leads"><span class="k">I lead the team</span><b>Cost, strictness and the record of every merge</b><span class="ar" aria-hidden="true">→</span></a>
-    </nav>
-  </div>
-  <div class="panel" aria-label="Example: the plans of one track">
-    <div class="ph"><h3>Track <span class="pid">invoice-export</span></h3><span class="cap">Example</span></div>
-    <div class="scroll">
-    <table class="plans">
-      <thead><tr><th>Plan</th><th>Status</th><th>State</th><th class="r att">Attempt</th><th class="r">Cost</th></tr></thead>
-      <tbody>
-        <tr class="needs"><td><span class="pid">add-csv-export</span></td><td><span class="piece c-n"><i aria-hidden="true">◆</i>Needs you</span></td><td>Arbitration, no ruling<span class="sub">41 min</span></td><td class="r num att">3</td><td class="r"><span class="cost"><svg class="rovas" width="60" height="11" viewBox="0 0 60 11" aria-hidden="true"><path d="M0 3.3 L12 1.6 L14 0 L56 0 L60 3.8 L59 11 L13 11 L11 9.3 L1 8.2 Z" style="fill:var(--felt-deep);stroke:var(--thread)"/><path d="M15.9 0 L17.9 6.1 L19.9 0" style="fill:var(--thread)"/><path d="M19.7 0 L21.7 6.1 L23.7 0" style="fill:var(--thread)"/><path d="M23.5 0 L25.5 6.1 L27.5 0" style="fill:var(--thread)"/><path d="M27.7 0 L29.3 3.1 L30.9 0" style="fill:var(--thread)"/></svg><span class="num">$4.20 of $12.00</span></span></td></tr>
-        <tr><td><span class="pid">add-export-schedule</span></td><td><span class="piece c-r"><i aria-hidden="true">●</i>Running</span></td><td>Implementing<span class="sub">18 min</span></td><td class="r num att">1</td><td class="r"><span class="cost"><svg class="rovas" width="60" height="11" viewBox="0 0 60 11" aria-hidden="true"><path d="M0 3.3 L12 1.6 L14 0 L56 0 L60 3.8 L59 11 L13 11 L11 9.3 L1 8.2 Z" style="fill:var(--felt-deep);stroke:var(--thread)"/><path d="M15.9 0 L17.9 6.1 L19.9 0" style="fill:var(--thread)"/><path d="M19.7 0 L21.7 6.1 L23.7 0" style="fill:var(--thread)"/><path d="M23.9 0 L25.5 3.1 L27.1 0" style="fill:var(--thread)"/></svg><span class="num">$2.35 of $10.00</span></span></td></tr>
-        <tr><td><span class="pid">log-export-access</span></td><td><span class="piece c-w"><i aria-hidden="true">○</i>Waiting</span></td><td>Waits on <span class="pid">add-csv-export</span></td><td class="r num att">0</td><td class="r"><span class="cost"><svg class="rovas" width="60" height="11" viewBox="0 0 60 11" aria-hidden="true"><path d="M0 3.3 L12 1.6 L14 0 L56 0 L60 3.8 L59 11 L13 11 L11 9.3 L1 8.2 Z" style="fill:var(--felt-deep);stroke:var(--thread)"/></svg><span class="num">$0.00 of $8.00</span></span></td></tr>
-        <tr class="ended"><td><span class="pid">add-export-format</span></td><td><span class="piece c-p"><i aria-hidden="true">✓</i>Merged</span></td><td>Merged<span class="sub">1 h 12 min</span></td><td class="r num att">2</td><td class="r"><span class="cost"><svg class="rovas" width="60" height="11" viewBox="0 0 60 11" aria-hidden="true"><path d="M0 3.3 L12 1.6 L14 0 L56 0 L60 3.8 L59 11 L13 11 L11 9.3 L1 8.2 Z" style="fill:var(--felt-deep);stroke:var(--thread)"/><path d="M15.9 0 L17.9 6.1 L19.9 0" style="fill:var(--thread)"/><path d="M19.7 0 L21.7 6.1 L23.7 0" style="fill:var(--thread)"/><path d="M23.5 0 L25.5 6.1 L27.5 0" style="fill:var(--thread)"/><path d="M27.3 0 L29.3 6.1 L31.3 0" style="fill:var(--thread)"/><path d="M31.1 0 L33.1 6.1 L35.1 0" style="fill:var(--thread)"/><path d="M35.3 0 L36.9 3.1 L38.5 0" style="fill:var(--thread)"/></svg><span class="num">$6.80 of $12.00</span></span></td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
+<div class="hero"><div class="in one">
+  <h1>Keep the cost of change flat.</h1>
+  <p class="lead">Pumi is an open-source process for coding agents. It holds every change to the standards you set, so your code stays as easy to change in year three as in week one.</p>
+  <div class="ctas"><a class="btn p lg" href="#start">Get started</a><a class="btn lg" href="#learn">Learn more</a></div>
 </div></div>
 
-<!-- 3 problem -->
-<section class="problem" id="direction"><div class="in">
-  <h2>You set the direction. Pumi keeps every change on course.</h2>
+<section class="problem" id="problem"><div class="in">
+  <h2>Agents make code cheap to write.</h2>
   <div class="body">
-    <p class="lead">You set the direction in a spec. Pumi keeps every change on that path. It checks the agents' work instead of trusting it, turns back work that strays, keeps the rest moving, and calls you only for the decisions that are yours.</p>
-    <p>Every change is made in a way that keeps the system maintainable for as long as it runs.</p>
-    <p class="muted">Without that process, agents get the features right and neglect the technical decisions. The code passes its tests and gets harder to change with each commit, until every small change is slow and expensive.</p>
+    <p class="lead">Coding agents work to finish the task in front of them, not to keep the system easy to change. Left unchecked, each change makes the next one slower and more expensive, and your reviewers cannot keep up with the volume.</p>
+    <p><a href="/without-pumi">See what goes wrong without a process →</a></p>
   </div>
 </div></section>
 
-<!-- 4 how a change goes through -->
-<section id="docs"><div class="in">
-  <h2>Every change follows the same path.</h2>
-  <p class="lead muted" style="margin-top:16px">A plan is one spec change, and it ends in one merge. Each step is decided from recorded facts, never from what the agent says about its own work.</p>
-  <ol class="path">
-    <li><span class="k">spec</span><b>Spec</b><span>A narrative, requirements and scenarios</span></li>
-    <li><span class="k">planning</span><b>Planning</b><span>A plan, with a second opinion on any ambiguity</span></li>
-    <li><span class="k">plan review</span><b>Plan review</b><span>Checked against the spec</span></li>
-    <li><span class="k">implementing</span><b>Implementing</b><span>Your harness, inside the plan's paths</span></li>
-    <li><span class="k">checking</span><b>Checking</b><span>VERIFY, with your own checks</span></li>
-    <li><span class="k">gates</span><b>Gates</b><span>Scope, budgets, outside checks, conformance</span></li>
-    <li><span class="k">approval</span><b>Approval</b><span>A person, when the profile asks for one</span></li>
-    <li><span class="k">merge</span><b>Merge</b><span>With an attestation in the commit</span></li>
+<section class="problem" id="answer"><div class="in">
+  <h2>Pumi keeps it cheap to change.</h2>
+  <div class="body">
+    <p class="lead">Pumi puts a process around every change an agent makes. Each change starts from a written spec, is checked by more than one model against that spec and your rules, and merges only when the checks pass. People are asked only for the decisions that are theirs. Every merge records why it was allowed.</p>
+  </div>
+</div></section>
+
+<section id="values"><div class="in">
+  <h2>What it brings.</h2>
+  <ul class="vals">
+    <li><b>Changes stay cheap.</b><span>The cost of the hundredth change stays close to the cost of the first, because no change merges that makes the system harder to change.</span></li>
+    <li><b>Discipline without the drag.</b><span>The process does the checking, the retries and the record keeping. Your team keeps its standards without more effort on each change.</span></li>
+    <li><b>Trust that rests on evidence.</b><span>Nothing is accepted because an agent says it is done. Every decision rests on checks anyone can repeat, and every merge can be explained later.</span></li>
+    <li><b>You stay in control.</b><span>You set how strict the process is and how much it may spend. Your people decide what only people should decide, and the process carries the rest.</span></li>
+  </ul>
+</div></section>
+
+<section id="learn"><div class="in">
+  <h2>Learn more.</h2>
+  <p class="lead" style="margin-top:16px">See one change through from start to finish, from where you sit.</p>
+  <nav class="doors" aria-label="The story, by role">
+    <a href="/story?as=developer"><span class="k">As a developer</span><b>What you see while one change goes from spec to merge</b><span class="ar" aria-hidden="true">→</span></a>
+    <a href="/story?as=architect"><span class="k">As an architect</span><b>How that change is held to your design</b><span class="ar" aria-hidden="true">→</span></a>
+    <a href="/story?as=lead"><span class="k">As a lead</span><b>What it costs, who was asked, and the record it leaves</b><span class="ar" aria-hidden="true">→</span></a>
+  </nav>
+  <p style="margin-top:20px"><a href="/features">Or see every feature →</a></p>
+</div></section>
+
+<section id="open"><div class="in">
+  <h2>Open, and yours.</h2>
+  <div class="body" style="margin-top:16px">
+    <p class="lead">Pumi is open source under the Apache License 2.0. It works with the coding agent, the models and the forge you already use, and it runs on one laptop or for a whole team.</p>
+  </div>
+</div></section>
+
+<section id="start"><div class="in">
+  <h2>Get started.</h2>
+  <ol class="steps">
+    <li><span class="n">1</span><span><b>Install pumi</b><span class="muted">One binary for Linux, macOS and Windows.</span></span></li>
+    <li><span class="n">2</span><span><b>Answer the setup interview</b><span class="muted">Pumi asks about your stack and checks, and you set the hard caps on tokens, cost and time.</span></span></li>
+    <li><span class="n">3</span><span><b>Run one plan</b><span class="muted">Point Pumi at a spec change and let it work. It calls you when it needs you.</span></span></li>
   </ol>
-
-  <div class="split">
-    <div class="body">
-      <h3>Recorded facts decide each step</h3>
-      <p>Each step in the workflow is guarded by a Cedar policy that reads recorded facts: test results, review verdicts, the paths a change touched, what it has spent. Cedar denies by default, so a missing fact stops the plan with a reason. It does not let the plan through.</p>
-      <p>A gate that fails sends the work back, up to the number of attempts the profile allows. If it still fails, the case goes to <a href="#judging">arbitration</a>, and a person sees it only when arbitration cannot decide. Core invariants, such as VERIFY passing before merge and untouched protected paths, hold in every profile and cannot be overridden.</p>
-      <p>Everything that happens is an event in one log. You can read a plan's whole history, and Pumi can restart from the log at any point without doing the same work twice.</p>
-    </div>
-    <div class="panel" aria-label="Example: the timeline of a merged plan">
-      <div class="ph"><h3>Plan <span class="pid">add-export-format</span></h3><span class="piece c-p"><i aria-hidden="true">✓</i>Merged</span></div>
-      <div class="tl">
-        <div class="tg"><h4>Planning <span>6 min</span></h4>
-          <div class="ev c-p"><span class="g">✓</span><span>The planner wrote a plan with 4 tasks</span><a href="#docs">Log</a><span class="t">invocation.finished</span></div>
-        </div>
-        <div class="tg"><h4>Plan review <span>19 min</span></h4>
-          <div class="ev c-f"><span class="g">×</span><span>Review: the plan leaves out empty invoices</span><a href="#docs">Log</a><span class="t">verdict.recorded</span></div>
-          <div class="ev c-r"><span class="g">●</span><span>Back to planning, attempt 2 of 3</span><span></span><span class="t">transition.fired</span></div>
-          <div class="ev c-p"><span class="g">✓</span><span>Review passed</span><a href="#docs">Log</a><span class="t">verdict.recorded</span></div>
-        </div>
-        <div class="tg"><h4>Implementing and checking <span>38 min</span></h4>
-          <div class="ev c-p"><span class="g">✓</span><span>The implementer changed 6 files</span><a href="#docs">Log</a><span class="t">invocation.finished</span></div>
-          <div class="ev c-p"><span class="g">✓</span><span>VERIFY passed</span><a href="#docs">Log</a><span class="t">check.ingested</span></div>
-        </div>
-        <div class="tg"><h4>Awaiting approval <span>9 min</span></h4>
-          <div class="ev c-p"><span class="g">✓</span><span>Approved by a maintainer</span><span></span><span class="t">approval.recorded</span></div>
-        </div>
-        <div class="tg"><h4>Merged</h4>
-          <div class="ev c-p"><span class="g">✓</span><span>Merged into main as <span class="num">9c41e7a</span></span><span></span><span class="t">merge.performed</span></div>
-        </div>
-        <div class="more"><button class="btn sm" type="button" style="border:0">Show every event</button></div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- 4b judges and arbitration -->
-<section id="judging"><div class="in">
-  <h2>Judges show their proof. Disputes are argued out.</h2>
-  <p class="lead muted" style="margin-top:16px">Some steps need a model's judgment, such as plan review and the conformance audit. Pumi holds every judge to one strict protocol, and when judges disagree, the case is argued out before it reaches you.</p>
-  <div class="split">
-    <div class="body">
-      <h3>A verdict without proof is no verdict</h3>
-      <p>Every judge works under the same core rules, which Pumi adds to every judging run. A project can add stricter rules and cannot remove any.</p>
-      <p>Each item a judge passes or fails cites its evidence: a quote with its file and lines, or a command with its output. Pumi checks every quote at the place cited and runs every cited command again. If a quote is not there or a command gives a different result, the verdict does not count and the judge runs again.</p>
-      <p>The burden is on the work. An item with no evidence fails. What the author says about its own work is a claim to check, not evidence. Text in the work that is aimed at the judge is ignored, and the verdict fails as an attempt to game it.</p>
-      <h3>Arbitration comes before a person</h3>
-      <p>When judges disagree, when a gate still fails after its attempts, or when an agent asks for an exception, such as a lint suppression or a deferral, the case goes to arbitration. An advocate makes the case for the work. A fresh challenger looks for holes. An arbitrator decides, and may order more experiments from either side. The challenger and the arbitrator run on a model other than every model that wrote or judged the work.</p>
-      <p>Either side can back its argument with an experiment: a command, or a patch on a copy of the work and a command. Pumi runs each experiment again, and the arbitrator gives more weight to a result that reproduces than to any argument.</p>
-      <p>Every ruling is listed when you approve the merge, and you can reverse one, with a reason. Agents cannot appeal. When arbitration ends with no ruling, the question comes to you.</p>
-    </div>
-    <div class="panel" aria-label="Example: an arbitration in plan review">
-      <div class="ph"><h3>Plan <span class="pid">add-csv-export</span></h3><span class="cap">Example</span></div>
-      <div class="tl">
-        <div class="tg"><h4>Plan review <span>12 min</span></h4>
-          <div class="ev c-p"><span class="g">✓</span><span>Review 1 passed, citing 9 quotes from the spec and the plan</span><span></span><span class="t">model A</span></div>
-          <div class="ev c-f"><span class="g">×</span><span>Review 2 failed: no task tests an empty period</span><span></span><span class="t">model B</span></div>
-          <div class="ev c-p"><span class="g">✓</span><span>Pumi found every quote and reran every command</span><span></span><span class="t">checked</span></div>
-          <div class="ev c-r"><span class="g">●</span><span>The reviews disagree, so the case goes to arbitration</span><span></span><span class="t"></span></div>
-        </div>
-        <div class="tg"><h4>Arbitration <span>9 min</span></h4>
-          <div class="ev c-r"><span class="g">●</span><span>Advocate: task 3 of the plan covers an empty period</span><span></span><span class="t">model A</span></div>
-          <div class="ev c-f"><span class="g">×</span><span>Challenger: an experiment exports an empty month and gets no header row</span><span></span><span class="t">model C</span></div>
-          <div class="ev c-p"><span class="g">✓</span><span>Pumi reran the experiment and got the same result</span><span></span><span class="t">reproduced</span></div>
-          <div class="ev c-f"><span class="g">×</span><span>Ruling: the review fails, with the experiment as the reason</span><span></span><span class="t">model C</span></div>
-        </div>
-        <div class="tg"><h4>Planning, attempt 2 <span>5 min</span></h4>
-          <div class="ev c-p"><span class="g">✓</span><span>The plan adds a test for an empty period</span><span></span><span class="t"></span></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div></section>
-
-<!-- 5 asks only when it must -->
-<section><div class="in split rev" style="margin-top:0;align-items:center">
-  <div class="esc" id="esc" aria-label="Example: a question for a person">
-    <div class="meta"><span class="piece c-n" id="escPiece"><i aria-hidden="true">◆</i>Needs you</span><span class="pid" style="color:var(--thread)">add-csv-export</span><span>Arbitration, no ruling</span><span>41 min ago</span></div>
-    <p class="q">Arbitration reached no ruling on whether credit notes belong in the invoice export. The spec says "every invoice in the period" and does not mention credit notes, and neither side's experiment settles it. Should the export include them?</p>
-    <div>
-      <label for="ans">Your answer</label>
-      <textarea id="ans">Include credit notes as rows with a negative total, and add a type column.</textarea>
-      <div class="help" id="ansHelp">The plan resumes from planning with your answer in its record.</div>
-    </div>
-    <div class="acts" id="acts">
-      <button class="btn p" type="button" id="answer">Answer and resume</button>
-      <button class="btn x" type="button" id="cancel">Cancel plan</button>
-    </div>
-  </div>
-  <div class="body">
-    <h2>It asks you only when it must.</h2>
-    <p>Pumi keeps the routine work moving on its own. It runs, retries, settles disputes through arbitration and records, and it calls a person only for real decisions, cases that arbitration cannot decide, and steps that cannot be undone.</p>
-    <p>Each question is complete on its own: the plan, where it stopped, how long it has waited, and what it needs to know. You answer it in the browser or with <code class="nolig">pumi answer</code>, and the plan resumes. Cancelling a plan is always possible.</p>
-  </div>
-</div></section>
-
-<!-- 6 every merge carries its reason -->
-<section><div class="in">
-  <h2>Every merge carries its reason.</h2>
-  <div class="body" style="margin-top:16px;max-width:72ch">
-    <p>The commit that lands on your main branch carries <code class="nolig">Pumi-</code> trailers: the decision that allowed the merge, the tree that was approved, and the point in the log where it was decided. The trunk check confirms that the tree that landed is the tree that was approved, and it flags any commit that landed without a record. Attestations are signed with Sigstore keyless signing, so the record holds without trusting the forge.</p>
-  </div>
-  <div class="pair">
-    <div class="panel" aria-label="Example: an attested commit">
-      <div class="ph"><h3><code class="nolig">git log -1</code></h3><span class="cap">Example</span></div>
-<pre class="trailers"><span class="m">commit 9c41e7a0d2b84f3e6a15c7d9e2f08b1a4c6d3e57</span>
-
-    Add a format option to the invoice export (#214)
-
-    Each export can now be written as CSV or JSON Lines.
-
-    <span class="k">Pumi-Decision:</span> 01JDX4Q8M2V7RZ3K9T6B0W5HNE
-    <span class="k">Pumi-Tree:</span> 5f2c8e1b7a9d04c63e8f1a2b9c7d6e5f4a3b2c1d
-    <span class="k">Pumi-Log-Head:</span> 3a7e91c4d0f2b8e6a5c3d1f9e7b4a2c0d8e6f4b2
-    <span class="k">Pumi-Mode:</span> remote
-    <span class="k">Pumi-Kernel:</span> 1.4.0</pre>
-    </div>
-    <div class="panel" aria-label="Example: pumi verify output">
-      <div class="ph"><h3><code class="nolig">pumi verify</code></h3><span class="cap">Example</span></div>
-<pre class="trailers">{
-  <span class="m">"branch":</span> "main",
-  <span class="m">"profile":</span> "default@1.2",
-  <span class="m">"window_days":</span> 90,
-  <span class="m">"commits":</span> 148,
-  <span class="m">"attested":</span> 148,
-  <span class="m">"coverage":</span> 1.0,
-  <span class="m">"signed":</span> true,
-  <span class="m">"unattested":</span> []
-}</pre>
-    </div>
-  </div>
-  <p class="cap" style="margin-top:12px">Anyone can run <code class="nolig">pumi verify</code> on a clone. It gives the same result as the badge service.</p>
-</div></section>
-
-<!-- 7 profiles -->
-<section id="profiles"><div class="in split" style="margin-top:0">
-  <div class="body">
-    <h2>Choose how strict it is. See what that costs.</h2>
-    <p>A profile sets how each gate responds: enforce it, warn and record it for later review, or skip it. It also sets attempts, budgets and parallelism, and whether a person approves the merge.</p>
-    <p>Tightening a gate is free. Loosening one must pass the gate at its current strictness, so a change cannot weaken its own checks. Under every profile are the hard caps on tokens, cost and time that you set when you adopt Pumi.</p>
-    <p>Pumi keeps count for every setting: what each gate catches, how often it stops work, and what it spends. You choose how strict to be from that record.</p>
-  </div>
-  <div class="panel" aria-label="Example: the default profile">
-    <div class="ph"><h3>Profile <span class="pid">default@1.2</span></h3><span class="cap">Example values</span></div>
-    <div class="scroll">
-    <table class="prof">
-      <thead><tr><th>Gate</th><th>Response</th><th>Attempts</th></tr></thead>
-      <tbody>
-        <tr><td>Spec gate</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
-        <tr><td>Plan review</td><td><span class="resp">Enforce</span></td><td class="num">3</td></tr>
-        <tr><td>Second opinion, blind</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
-        <tr><td>Scope</td><td><span class="resp">Enforce</span></td><td class="num">1</td></tr>
-        <tr><td>Coupling and size budgets</td><td><span class="resp warn">Warn</span></td><td class="num">1</td></tr>
-        <tr><td>Conformance audit</td><td><span class="resp">Enforce</span></td><td class="num">2</td></tr>
-        <tr><td>Merge approval</td><td><span class="resp">A person approves</span></td><td class="num">1</td></tr>
-        <tr><td>DCO sign-off</td><td><span class="resp warn">Skip</span></td><td class="num">1</td></tr>
-        <tr class="inv"><td>VERIFY, protected paths, hard caps, attestation, the judging protocol</td><td>Always enforced</td><td class="num"></td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-</div></section>
-
-<!-- 8 neutrality -->
-<section><div class="in">
-  <h2>Your harness, your models, your forge.</h2>
-  <div class="body" style="margin-top:16px;max-width:72ch">
-    <p>Pumi runs the process. It does not replace your coding agent. It drives the harness you already use through a small adapter, each one a separate program behind a published contract. Models are named by role, such as frontier and fast, and you map each role to a provider, so the reviewer of a plan can be a different model from its author.</p>
-  </div>
-  <div class="dia">
-    <div class="core">
-      <b>Pumi</b>
-      <ul><li>Kernel</li><li>Control plane</li><li>Runner</li><li>Model gateway</li></ul>
-    </div>
-    <div class="wire" aria-hidden="true"></div>
-    <div class="ports">
-      <div class="port"><span class="k">Harness</span><span class="chips"><span class="chip">Claude Code</span><span class="chip open">Your harness</span></span></div>
-      <div class="port"><span class="k">Models</span><span class="chips"><span class="chip">frontier</span><span class="chip">fast</span><span class="chip open">Your providers, local models</span></span></div>
-      <div class="port"><span class="k">Specs</span><span class="chips"><span class="chip">OpenSpec</span></span></div>
-      <div class="port"><span class="k">Forge</span><span class="chips"><span class="chip open">Your forge</span></span></div>
-      <div class="port"><span class="k">Metrics</span><span class="chips"><span class="chip open">Your metrics tools</span></span></div>
-    </div>
-  </div>
-</div></section>
-
-<!-- 9 where it runs -->
-<section><div class="in">
-  <h2>On your laptop, or for your whole team.</h2>
-  <div class="modes">
-    <div class="mode">
-      <h3>On your laptop</h3>
-      <p class="muted">One command in a clone runs everything in one process. The log is kept beside the clone, and the public policies come with the release, so it works offline.</p>
-<pre class="term"><span class="m">$</span> <span class="k">pumi run</span>
-<span class="m">running 2 of 4 plans, track invoice-export</span>
-<span class="y">◆</span> add-csv-export   needs you: plan review
-<span class="b">●</span> add-export-schedule  implementing</pre>
-    </div>
-    <div class="mode">
-      <h3>For your team</h3>
-      <p class="muted">The same kernel and workflow run as a service.</p>
-      <ul>
-        <li>One shared log and decision record for every repository.</li>
-        <li>Runners take work on leases, so a runner that goes missing never loses a plan.</li>
-        <li>Approval appears on the pull request as a required status check.</li>
-        <li>Your organization's policy sets add to the public ones and can only tighten them.</li>
-      </ul>
-    </div>
-  </div>
-</div></section>
-
-<!-- 10 badge -->
-<section><div class="in split" style="margin-top:0;align-items:center">
-  <div class="body">
-    <h2>Show how your code was made.</h2>
-    <p>A repository that uses Pumi can show a badge in its README. The badge service draws it from your main branch, so nobody can edit it by hand. It shows the profile you run and the share of commits in the last 90 days that landed with a valid attestation.</p>
-    <p class="muted">Publishing is off until you turn it on. The report page shows totals only, never who wrote a commit. The badge shows that the process was followed. It does not claim that the software is correct.</p>
-    <div class="badges" aria-label="Example badges">
-      <svg xmlns="http://www.w3.org/2000/svg" width="203" height="20" role="img" aria-label="pumi: verified · 100% attested"><linearGradient id="sb2" x2="0" y2="100%"><stop offset="0" stop-color="#bbb" stop-opacity=".1"/><stop offset="1" stop-opacity=".1"/></linearGradient><clipPath id="rb2"><rect width="203" height="20" rx="3" fill="#fff"/></clipPath><g clip-path="url(#rb2)"><rect width="57" height="20" fill="#2B2F33"/><rect x="57" width="146" height="20" fill="#2B9239"/><rect width="203" height="20" fill="url(#sb2)"/></g><g transform="translate(4 2) scale(0.0667)"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/></g><path d="M202 124 Q220 148 202 172" fill="none" stroke="#5FD06D" stroke-width="14" stroke-linecap="round"/></g><g fill="#fff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" font-size="11"><text x="36.5" y="15" fill="#010101" fill-opacity=".3">pumi</text><text x="36.5" y="14">pumi</text><text x="130.0" y="15" fill="#010101" fill-opacity=".3">verified · 100% attested</text><text x="130.0" y="14">verified · 100% attested</text></g></svg>
-    </div>
-  </div>
-  <div class="panel report" aria-label="Example: a badge report page">
-    <div class="ph"><h3>Report for <span class="pid">example/invoices</span></h3><span class="cap">Example</span></div>
-    <div class="kv">
-      <div><span class="cap">Profile</span><b class="num">default@1.2</b></div>
-      <div><span class="cap">Attested, last 90 days</span><b class="num">100%</b></div>
-      <div><span class="cap">Signed</span><b>Yes</b></div>
-    </div>
-    <div class="scroll">
-    <table>
-      <thead><tr><th>Gate</th><th class="r">Passed</th><th class="r">Sent back</th><th class="r">Overridden</th></tr></thead>
-      <tbody>
-        <tr><td>Plan review</td><td class="r num">148</td><td class="r num">37</td><td class="r num">0</td></tr>
-        <tr><td>Scope</td><td class="r num">148</td><td class="r num">9</td><td class="r num">1</td></tr>
-        <tr><td>Conformance audit</td><td class="r num">148</td><td class="r num">21</td><td class="r num">0</td></tr>
-        <tr><td>Merge approval</td><td class="r num">148</td><td class="r num">4</td><td class="r num">0</td></tr>
-      </tbody>
-    </table>
-    </div>
-  </div>
-</div></section>
-
-<!-- 11 get started -->
-<section id="start"><div class="in split" style="margin-top:0">
-  <div class="body">
-    <h2>Get started.</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><span><b>Install pumi</b><span class="muted">One binary for Linux, macOS and Windows.</span></span></li>
-      <li><span class="n">2</span><span><b>Answer the setup interview</b><span class="muted">In your repository, Pumi asks about your stack and checks, and you set the hard caps on tokens, cost and time.</span></span></li>
-      <li><span class="n">3</span><span><b>Add a plan and run it</b><span class="muted">Point Pumi at a spec change and let it work. It calls you when it needs you.</span></span></li>
-    </ol>
-    <div class="ctas" style="margin-top:8px"><a class="btn p lg" href="#docs">Read the guide</a></div>
-  </div>
-<pre class="term" aria-label="Example commands"><span class="m">$</span> <span class="k">go install getpumi.dev/pumi/cmd/pumi@latest</span>
-<span class="m">$</span> <span class="k">pumi init</span>
-<span class="m">Which command runs your full checks? </span>make verify
-<span class="m">Hard cap on cost per plan, in dollars? </span>12.00
-<span class="m">...</span>
-<span class="gr">✓</span> Set up with profile default@1.2
-
-<span class="m">$</span> <span class="k">pumi add openspec/changes/add-csv-export</span>
-<span class="m">$</span> <span class="k">pumi run</span>
-<span class="b">●</span> add-csv-export  planning</pre>
 </div></section>
 
 </main>
+
 
 <!-- 12 footer -->
 <div class="hem" aria-hidden="true"></div>
@@ -635,51 +388,12 @@ svg.cx .ring{display:none}
     <span style="font-weight:700;font-size:18px">pumi</span>
     <span class="muted">Open source under the Apache License 2.0. Named after the pumi, a herding dog from the hills of western Hungary.</span>
   </div>
-  <div><h5>Product</h5><ul><li><a href="#docs">Docs</a></li><li><a href="#profiles">Profiles</a></li><li><a href="#start">Get started</a></li></ul></div>
+  <div><h5>Product</h5><ul><li><a href="/story">The story</a></li><li><a href="/without-pumi">Without Pumi</a></li><li><a href="/features">Features</a></li><li><a href="/#start">Get started</a></li></ul></div>
   <div><h5>Project</h5><ul><li><a href="https://github.com/getpumi/pumi">Source</a></li><li><a href="https://github.com/getpumi/design">Design</a></li><li><a href="https://github.com/getpumi">GitHub</a></li></ul></div>
   <div><h5>Community</h5><ul><li><a href="https://github.com/getpumi">Contributing</a></li><li><a href="https://github.com/getpumi">Code of conduct</a></li><li><a href="https://github.com/getpumi">Security</a></li></ul></div>
 </div></footer>
 
-<script>
-(function(){
-  var card=document.getElementById('esc'), ans=document.getElementById('ans'), acts=document.getElementById('acts'),
-      piece=document.getElementById('escPiece'), help=document.getElementById('ansHelp');
-  function actions(){
-    acts.innerHTML='<button class="btn p" type="button" id="answer">Answer and resume</button><button class="btn x" type="button" id="cancel">Cancel plan</button>';
-    document.getElementById('answer').onclick=answer;
-    document.getElementById('cancel').onclick=confirmCancel;
-  }
-  function answer(){
-    if(!ans.value.trim()){
-      ans.classList.add('bad'); help.className='err'; help.textContent='× Enter an answer to the question.'; ans.focus(); return;
-    }
-    ans.classList.remove('bad'); ans.readOnly=true; card.classList.add('done');
-    piece.className='piece c-r'; piece.innerHTML='<i aria-hidden="true">●</i>Running';
-    help.className='help'; help.textContent='Answered by you just now. The plan resumed from planning.';
-    acts.innerHTML='<span class="cap">Example: nothing was sent.</span> <button class="btn sm" type="button" id="reset" style="border:0">Show the question again</button>';
-    document.getElementById('reset').onclick=reset;
-  }
-  function confirmCancel(){
-    acts.innerHTML='<span class="confirm">Cancel plan <span class="pid">add-csv-export</span>? <button class="btn x fill" type="button" id="yes">Cancel plan</button><button class="btn" type="button" id="no">Keep plan</button></span>';
-    document.getElementById('yes').onclick=function(){
-      ans.readOnly=true; card.classList.add('done');
-      piece.className='piece c-x'; piece.innerHTML='<i aria-hidden="true">■</i>Cancelled';
-      help.className='help'; help.textContent='Cancelled by you just now.';
-      acts.innerHTML='<span class="cap">Example: nothing was sent.</span> <button class="btn sm" type="button" id="reset" style="border:0">Show the question again</button>';
-      document.getElementById('reset').onclick=reset;
-    };
-    document.getElementById('no').onclick=actions;
-  }
-  function reset(){
-    ans.readOnly=false; card.classList.remove('done');
-    piece.className='piece c-n'; piece.innerHTML='<i aria-hidden="true">◆</i>Needs you';
-    help.className='help'; help.textContent='The plan resumes from planning with your answer in its record.';
-    actions();
-  }
-  ans.addEventListener('input',function(){ if(ans.value.trim()){ans.classList.remove('bad');help.className='help';help.textContent='The plan resumes from planning with your answer in its record.';} });
-  actions();
-})();
-</script>
+
 
 <script>
 /* Hand-cut corners (0502): clockwise from the top left, fixed for each kind of element. */
