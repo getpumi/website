@@ -306,9 +306,13 @@ svg.cx .ring{display:none}
 .vals li{padding:20px 24px 24px 0;display:grid;gap:8px;align-content:start;border-bottom:1px solid var(--soft)}
 .vals b{font-size:22px;line-height:28px}
 .vals span{color:var(--muted);font-size:17px;line-height:26px;max-width:52ch}
+.vals.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.vals.three li{padding-right:32px}
+.vals.three b{font-size:20px;line-height:26px}
+.vals a{color:var(--thread)}
 .doors{grid-template-columns:repeat(3,minmax(0,1fr))}
 .doors a+a{border-top:0;border-left:1px dashed var(--seam)}
-@media (max-width:860px){.vals,.doors{grid-template-columns:1fr}.doors a+a{border-left:0;border-top:1px dashed var(--seam)}}
+@media (max-width:860px){.vals,.vals.three,.doors{grid-template-columns:1fr}.doors a+a{border-left:0;border-top:1px dashed var(--seam)}}
 </style>
 </head>
 <body>
@@ -367,6 +371,11 @@ svg.cx .ring{display:none}
   <div class="body" style="margin-top:16px">
     <p class="lead">Pumi is open source under the Apache License 2.0. It works with the coding agent, the models and the forge you already use, and it runs on one laptop or for a whole team.</p>
   </div>
+  <ul class="vals three">
+    <li><b>The core stays Apache-2.0.</b><span>Pumi will always be usable under the Apache License 2.0. It takes on no library whose license would weaken that: every change checks the license of every dependency, and only Apache-2.0, MIT, BSD, ISC and licenses like them pass.</span></li>
+    <li><b>Source available only to keep the project open.</b><span>Features that only large organizations need are kept apart from the core under a source-available license. Anyone may read, use and run them. It stops one thing: another company selling them as its own hosted service. This has happened to open projects before. After Amazon sold Elasticsearch as a service, <a href="https://www.elastic.co/blog/why-license-change-aws">Elastic changed its license in 2021</a>, and <a href="https://www.infoq.com/news/2024/03/redis-license-open-source/">Redis did the same in 2024</a>. Pumi sets that limit on its enterprise code from the start, and nothing ever moves from the core into it.</span></li>
+    <li><b>No feature behind a paywall.</b><span>Pumi's founder may one day offer the enterprise features as a hosted service. That service will sell hosting, not features. An enterprise can always run its own deployment, with every feature, without a paid subscription.</span></li>
+  </ul>
 </div></section>
 
 <section id="start"><div class="in">
