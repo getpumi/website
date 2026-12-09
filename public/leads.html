@@ -1,0 +1,462 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- SPDX-FileCopyrightText: The Pumi Authors -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Pumi for Engineering Leads</title>
+<meta name="description" content="How Pumi keeps the cost, the review load and the record of coding agents' work under a team lead's control.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap">
+<style>
+/* Layout: Carbon 16-column grid at 1184px, 8px spacing steps; szűr surface (felt ground, thread outlines, sewn pieces, one red hem). brand/ui.md, 0210-0224 and 0500-0503. */
+:root{
+  --felt:#F1ECE0; --felt-deep:#E6DFCF; --surface:#FAF7F0; --hover:#EAE3D3;
+  --thread:#26231E; --muted:#615A4E; --seam:#857D6E; --soft:#DDD5C4;
+  --bar:#26231E; --bar-ink:#F1ECE0; --bar-muted:#B8B3A8;
+  --red:#9A3226; --ochre:#77520F; --blue:#2F5690; --green:#2C6B33; --quiet:#615A4E; --on-piece:#FAF7F0;
+  --t-ochre:#D9A651; --t-blue:#7EA3D6; --t-green:#74B57A; --t-red:#E08272;
+  --sans:"Source Sans 3", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  --mono:"Fira Code", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --felt:#1C1A17; --felt-deep:#151412; --surface:#25221E; --hover:#2E2B26;
+  --thread:#E9E3D6; --muted:#A9A193; --seam:#7E776B; --soft:#38342D;
+  --bar:#0F0E0C; --bar-ink:#E9E3D6; --bar-muted:#A9A193;
+  --red:#E08272; --ochre:#D9A651; --blue:#7EA3D6; --green:#74B57A; --quiet:#A9A193; --on-piece:#1C1A17; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --felt:#1C1A17; --felt-deep:#151412; --surface:#25221E; --hover:#2E2B26;
+  --thread:#E9E3D6; --muted:#A9A193; --seam:#7E776B; --soft:#38342D;
+  --bar:#0F0E0C; --bar-ink:#E9E3D6; --bar-muted:#A9A193;
+  --red:#E08272; --ochre:#D9A651; --blue:#7EA3D6; --green:#74B57A; --quiet:#A9A193; --on-piece:#1C1A17; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--felt);color:var(--thread);font-family:var(--sans);font-size:17px;line-height:26px}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+.in{max-width:1184px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.mono,code,pre{font-family:var(--mono)}
+.nolig{font-variant-ligatures:none}
+.num{font-family:var(--mono);font-variant-ligatures:none;font-variant-numeric:tabular-nums}
+.mk-d{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .mk-l{display:none}:root:not([data-theme="light"]) .mk-d{display:block}}
+:root[data-theme="dark"] .mk-l{display:none} :root[data-theme="dark"] .mk-d{display:block}
+
+/* top bar */
+.top{background:var(--bar);color:var(--bar-ink)}
+.top .in{display:flex;align-items:center;gap:24px;min-height:56px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:21px}
+.brand svg{width:34px;height:34px}
+.top nav{margin-left:auto;display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.top nav a{text-decoration:none;font-size:15px;font-weight:600;padding:0 12px;height:40px;display:inline-flex;align-items:center}
+.top nav a:hover{background:#2E2B26}
+.top nav a.cta{border:1px solid var(--bar-ink);margin-left:8px}
+.top :focus-visible{outline-color:var(--bar-ink)}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;height:40px;padding:0 16px;border:1px solid var(--thread);font:600 15px/1 var(--sans);text-decoration:none;cursor:pointer;background:var(--surface);color:var(--thread);white-space:nowrap}
+.btn:hover{background:var(--hover)}
+.btn.p{background:var(--thread);color:var(--felt)}
+.btn.p:hover{opacity:.88}
+.btn.lg{height:48px;padding:0 22px;font-size:16px}
+.btn.sm{height:32px;padding:0 12px;font-size:14px}
+.btn.x{border-color:var(--red);color:var(--red)}
+.btn.x.fill{background:var(--red);color:var(--on-piece)}
+.btn[disabled]{opacity:.5;cursor:default}
+
+/* status */
+.piece{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px 0 7px;font:700 13px/1 var(--sans);color:var(--on-piece);background:var(--c);white-space:nowrap;
+  clip-path:polygon(4px 0,calc(100% - 4px) 0,100% 4px,100% calc(100% - 4px),calc(100% - 4px) 100%,4px 100%,0 calc(100% - 4px),0 4px)}
+.piece i,.g{font-style:normal;font-family:var(--mono);font-variant-ligatures:none}
+.piece i{font-size:12px}
+.st{color:var(--c);font-weight:600;white-space:nowrap}
+.c-n{--c:var(--ochre)} .c-r{--c:var(--blue)} .c-w{--c:var(--quiet)} .c-p{--c:var(--green)} .c-f{--c:var(--red)} .c-x{--c:var(--quiet)}
+
+/* rovás meter: seam outline, thread fill, a notch at each tenth */
+.rovas{position:relative;height:10px;width:96px;border:1px solid var(--seam);background:var(--surface);flex:none}
+.rovas b{position:absolute;inset:0 auto 0 0;background:var(--thread)}
+.rovas::after{content:"";position:absolute;inset:0 0 50% 0;background:repeating-linear-gradient(90deg,transparent 0 calc(10% - 1px),var(--seam) calc(10% - 1px) 10%)}
+.cost{display:flex;align-items:center;gap:10px;justify-content:flex-end;white-space:nowrap}
+
+/* sections */
+section{padding-block:72px;border-top:1px solid var(--soft)}
+h1{margin:0;font-size:60px;line-height:64px;font-weight:700;letter-spacing:-.02em;text-wrap:balance}
+h2{margin:0;font-size:34px;line-height:42px;font-weight:700;letter-spacing:-.01em;text-wrap:balance;max-width:22ch}
+h3{margin:0;font-size:20px;line-height:28px;font-weight:700}
+p{margin:0}
+.lead{font-size:20px;line-height:30px;max-width:54ch}
+.body{max-width:60ch;display:grid;gap:14px}
+.muted{color:var(--muted)}
+.cap{font-size:13px;line-height:18px;color:var(--muted)}
+.panel{background:var(--surface);border:1px solid var(--thread);min-width:0}
+.ph{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:10px 16px;border-bottom:1px solid var(--thread);flex-wrap:wrap}
+.ph h3{font-size:16px;line-height:22px}
+.scroll{overflow-x:auto}
+
+/* hero */
+.hero .in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:40px;align-items:center;padding-block:72px 80px}
+.hero .lead{margin-top:24px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* plan table */
+table{border-collapse:collapse;width:100%}
+th{height:32px;text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:0 12px;border-bottom:1px solid var(--thread);background:var(--felt-deep);white-space:nowrap}
+td{height:40px;padding:8px 12px;border-bottom:1px solid var(--soft);font-size:15px;line-height:20px;vertical-align:middle}
+tr:last-child td{border-bottom:0}
+th.r,td.r{text-align:right}
+.plans td:first-child,.plans th:first-child{padding-left:16px}
+.plans tr.needs td:first-child{background:linear-gradient(var(--ochre) 50%,transparent 0) 4px 0/1.5px 8px repeat-y}
+.plans tr.ended td{color:var(--muted)}
+.pid{font-family:var(--mono);font-variant-ligatures:none;font-size:14px;white-space:nowrap}
+.hero .att{display:none}
+.hero .rovas{width:auto}
+.hero td,.hero th{padding-left:10px;padding-right:10px}
+.sub{display:block;font-size:13px;color:var(--muted);line-height:18px}
+
+/* problem */
+.problem .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start}
+
+/* path: pieces sewn edge to edge */
+.path{list-style:none;margin:32px 0 0;padding:0;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface)}
+.path li{padding:12px 12px 14px;border-right:1px dashed var(--seam);display:grid;gap:4px;align-content:start;min-width:0}
+.path li:last-child{border-right:0}
+.path .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.path b{font-size:15px;line-height:20px}
+.path span{font-size:13px;line-height:18px;color:var(--muted)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:start;margin-top:48px}
+.split.rev{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+
+/* timeline */
+.tl{padding:16px 16px 8px}
+.tg{position:relative;padding-left:28px;padding-bottom:12px}
+.tg::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:var(--thread)}
+.tg:last-child::before{bottom:auto;height:14px}
+.tg h4{margin:0 0 6px;font-size:14px;line-height:20px;font-weight:700;display:flex;gap:8px}
+.tg h4 span{font-weight:400;color:var(--muted)}
+.tg h4::before{content:"";position:absolute;left:3px;top:4px;width:11px;height:11px;background:var(--surface);border:1px solid var(--thread)}
+.ev{display:grid;grid-template-columns:18px minmax(0,1fr) auto;gap:2px 8px;padding:5px 0;font-size:15px;line-height:20px}
+.ev .g{color:var(--c);font-size:14px}
+.ev .t{grid-column:2;font-family:var(--mono);font-variant-ligatures:none;font-size:12px;line-height:16px;color:var(--muted)}
+.ev a{font-size:13px;color:var(--muted);white-space:nowrap}
+.tl .more{display:flex;justify-content:flex-end;border-top:1px solid var(--soft);padding-top:8px;margin-top:4px}
+
+/* escalation card */
+.esc{position:relative;background:var(--surface);border:1px solid var(--thread);padding:20px;display:grid;gap:16px}
+.esc::after{content:"";position:absolute;inset:4px;border:1.5px dashed var(--ochre);pointer-events:none}
+.esc.done::after{display:none}
+.esc .meta{display:flex;gap:10px 16px;flex-wrap:wrap;align-items:center;font-size:14px;color:var(--muted)}
+.esc .q{font-size:17px;line-height:26px}
+label{display:block;font-size:14px;font-weight:600;margin-bottom:6px}
+textarea{width:100%;min-height:88px;resize:vertical;border:1px solid var(--seam);background:var(--surface);color:var(--thread);font:16px/24px var(--sans);padding:8px 12px;border-radius:0}
+textarea:hover{border-color:var(--thread)}
+textarea:focus-visible{outline:2px solid var(--thread);outline-offset:2px}
+textarea[readonly]{border-color:transparent;background:var(--felt-deep);padding-left:12px}
+.help{font-size:13px;color:var(--muted);margin-top:6px}
+.err{font-size:14px;color:var(--red);margin-top:6px}
+textarea.bad{border:2px solid var(--red)}
+.acts{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.confirm{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:15px}
+
+/* terminal */
+.term{margin:0;background:var(--bar);color:var(--bar-ink);padding:16px 18px;font-size:14px;line-height:22px;font-variant-ligatures:none;white-space:pre;overflow-x:auto;border:1px solid var(--thread)}
+.term .m{color:var(--bar-muted)} .term .y{color:var(--t-ochre)} .term .b{color:var(--t-blue)} .term .gr{color:var(--t-green)} .term .k{color:var(--bar-ink);font-weight:500}
+.pair{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:0;margin-top:40px}
+.pair > *{min-width:0}
+.pair .panel+.panel{border-left:0}
+.trailers{margin:0;padding:16px;font-size:14px;line-height:22px;font-variant-ligatures:none;white-space:pre;overflow-x:auto}
+.trailers .k{color:var(--green);font-weight:500}
+.trailers .m{color:var(--muted)}
+
+/* profile */
+.prof td:nth-child(2){font-weight:600}
+.resp{display:inline-flex;align-items:center;gap:6px}
+.resp.warn{color:var(--muted)}
+.inv td{background:var(--felt-deep)}
+
+/* neutrality diagram */
+.dia{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:stretch;margin-top:40px}
+.core{background:var(--thread);color:var(--felt);padding:20px;display:grid;gap:10px;align-content:center}
+.core b{font-size:20px}
+.core ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 16px;font-size:15px}
+.wire{position:relative}
+.wire::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px solid var(--thread)}
+.ports{display:grid;border:1px solid var(--thread);background:var(--surface)}
+.port{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:12px 16px;border-bottom:1px solid var(--soft);align-items:baseline}
+.port:last-child{border-bottom:0}
+.port .k{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--thread);padding:2px 10px;font-size:14px;line-height:20px}
+.chip.open{border-style:dashed;border-color:var(--seam);color:var(--muted)}
+
+/* where it runs: two pieces sewn edge to edge */
+.modes{display:grid;grid-template-columns:1fr 1fr;margin-top:40px;border:1px solid var(--thread);background:var(--surface)}
+.mode{padding:24px;display:grid;gap:14px;align-content:start;min-width:0}
+.mode+.mode{border-left:1px dashed var(--seam)}
+.mode ul{margin:0;padding-left:20px;display:grid;gap:6px;font-size:16px;line-height:24px}
+
+/* badge */
+.badges{display:grid;gap:10px;margin-top:24px;justify-items:start}
+.badges svg{max-width:100%;height:auto}
+.report .kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--soft)}
+.report .kv div{padding:12px 16px;display:grid;gap:2px}
+.report .kv div+div{border-left:1px solid var(--soft)}
+.report .kv b{font-size:20px;line-height:26px}
+
+/* get started */
+.steps{list-style:none;margin:32px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--thread)}
+.steps li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;padding:16px 0;border-bottom:1px solid var(--soft)}
+.steps .n{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.steps b{display:block;font-size:18px;line-height:26px}
+
+/* footer */
+.hem{height:14px;background:var(--red);border-top:1px solid var(--thread)}
+footer{background:var(--felt)}
+footer .in{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:24px;padding-block:32px 40px;font-size:15px;line-height:24px}
+footer h5{margin:0 0 8px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+
+@media (max-width:1000px){
+  .path{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .path li:nth-child(4){border-right:0}
+  .path li:nth-child(-n+4){border-bottom:1px dashed var(--seam)}
+}
+@media (max-width:860px){
+  .hero .in,.problem .in,.split,.split.rev,.pair,.modes,.dia{grid-template-columns:1fr}
+  .pair .panel+.panel{border-left:1px solid var(--thread);border-top:0}
+  .mode+.mode{border-left:0;border-top:1px dashed var(--seam)}
+  .wire{height:28px}.wire::before{left:50%;right:auto;top:0;bottom:0;border-top:0;border-left:1px solid var(--thread)}
+  h1{font-size:44px;line-height:48px}
+  h2{font-size:28px;line-height:36px}
+  section{padding-block:56px}
+  footer .in{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .plans thead{display:none}
+  .plans,.plans tbody,.plans tr,.plans td{display:block;width:100%}
+  .plans tr{padding:12px 16px;border-bottom:1px solid var(--soft);display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+  .plans td{height:auto;padding:0;border:0}
+  .plans td.r{text-align:left}
+  .plans td.att{display:none}
+  .plans tr.needs{background:linear-gradient(var(--ochre) 50%,transparent 0) 4px 0/1.5px 8px repeat-y}
+  .plans tr.needs td:first-child{background:none}
+  .report .kv{grid-template-columns:1fr}
+  .report .kv div+div{border-left:0;border-top:1px solid var(--soft)}
+}
+@media (max-width:520px){
+  .path{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .path li{border-right:1px dashed var(--seam);border-bottom:1px dashed var(--seam)}
+  .path li:nth-child(2n){border-right:0}
+  .path li:nth-last-child(-n+2){border-bottom:0}
+  .port{grid-template-columns:1fr;gap:6px}
+  footer .in{grid-template-columns:1fr}
+  .core ul{grid-template-columns:1fr}
+}
+</style><style>
+.ah .in{padding-block:64px 40px;display:grid;gap:20px}
+.ah h1{max-width:18ch}
+.scen{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface);margin-top:8px}
+.scen>div{padding:16px 20px;display:grid;gap:6px;align-content:start;min-width:0}
+.scen>div+div{border-left:1px dashed var(--seam)}
+.scen b{font-size:17px}
+.ch{padding-block:56px;border-top:1px solid var(--soft)}
+.ch .num{font-size:14px;color:var(--muted)}
+.ch h2{margin-top:6px}
+.vs{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px;margin-top:28px;align-items:start}
+.vs>*{min-width:0}
+.without{background:var(--felt-deep);border:1px solid var(--seam);padding:18px 20px;display:grid;gap:10px;align-content:start}
+.without .lbl,.with .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.without p{font-size:16px;line-height:24px}
+.without .out{display:flex;gap:8px;align-items:baseline;font-size:15px;line-height:22px;color:var(--red);font-weight:600}
+.with{display:grid;gap:14px;align-content:start}
+.with>p{max-width:62ch}
+.tree{margin:0;padding:16px;font-size:14px;line-height:22px;font-variant-ligatures:none;white-space:pre;overflow-x:auto}
+.tree .m{color:var(--muted)} .tree .h{color:var(--thread);font-weight:500}
+.cedar{margin:0;padding:16px;font-size:14px;line-height:22px;white-space:pre;overflow-x:auto}
+.cedar .c{color:var(--muted)} .cedar .k{color:var(--blue)} .cedar .s{color:var(--green)}
+.dec td{vertical-align:top}
+.dec .g{font-family:var(--mono);font-size:14px;color:var(--c)}
+.fact{font-family:var(--mono);font-variant-ligatures:none;font-size:13px;color:var(--muted)}
+.chart{padding:12px 16px 8px}
+.chart svg{width:100%;height:auto;display:block}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);padding:0 16px 12px}
+.legend i{display:inline-block;width:18px;height:0;border-top:2px solid var(--thread);vertical-align:middle;margin-right:6px}
+.legend i.w{border-top:2px dashed var(--red)}
+.legend i.t{border-top:1px dashed var(--seam)}
+.rows .r{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:center;padding:12px 16px 12px 20px;border-bottom:1px solid var(--soft);position:relative}
+.rows .r:last-child{border-bottom:0}
+.rows .r.n::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;border-left:1.5px dashed var(--ochre)}
+.rows .q{font-size:15px;line-height:22px}
+.rows .m{font-size:13px;color:var(--muted)}
+.weeks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface)}
+.weeks li{padding:14px 16px;display:grid;gap:6px;align-content:start;border-right:1px dashed var(--seam);min-width:0}
+.weeks li:last-child{border-right:0}
+.weeks .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.weeks b{font-size:16px;line-height:22px}
+.weeks span{font-size:14px;line-height:20px;color:var(--muted)}
+.inc{list-style:none;margin:4px 0;padding:0;border-top:1px solid var(--seam)}
+.inc li{display:grid;grid-template-columns:70px minmax(0,1fr);gap:2px 10px;padding:8px 0;border-bottom:1px solid var(--seam);font-size:15px;line-height:21px}
+.inc .k{font-family:var(--mono);font-variant-ligatures:none;font-size:12px;color:var(--muted);grid-row:span 2}
+.inc .add{font-family:var(--mono);font-variant-ligatures:none;font-size:13px;color:var(--muted)}
+.aside{border:1px solid var(--thread);background:var(--surface);padding:16px 20px;display:grid;gap:10px}
+.aside h3{font-size:17px}
+.aside ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:15px;line-height:22px}
+.aside p{font-size:15px;line-height:22px}
+.protos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--thread);background:var(--surface)}
+.protos>div{padding:14px 16px;display:grid;gap:6px;align-content:start;min-width:0}
+.protos>div+div{border-left:1px dashed var(--seam)}
+.protos .k{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.protos b{font-size:16px}
+.protos span{font-size:14px;line-height:20px}
+.protos>div>span:last-child{color:var(--muted)}
+@media (max-width:860px){.protos{grid-template-columns:1fr}.protos>div+div{border-left:0;border-top:1px dashed var(--seam)}}
+.nots{list-style:none;margin:28px 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--thread)}
+.nots li{padding:16px 20px 16px 0;display:grid;gap:6px;align-content:start}
+.nots b{font-size:18px}
+.nots span{color:var(--muted)}
+@media (max-width:860px){.vs,.scen,.nots{grid-template-columns:1fr}.scen>div+div{border-left:0;border-top:1px dashed var(--seam)}.weeks{grid-template-columns:1fr 1fr}.weeks li:nth-child(2){border-right:0}.weeks li:nth-child(-n+2){border-bottom:1px dashed var(--seam)}}
+@media (max-width:480px){.weeks{grid-template-columns:1fr}.weeks li{border-right:0;border-bottom:1px dashed var(--seam)}.weeks li:last-child{border-bottom:0}}
+</style>
+<style>
+.devnote{background:var(--felt-deep);border-bottom:1px dashed var(--seam);font-size:15px;line-height:22px}
+.devnote .in{padding-block:8px}
+
+/* Weathered but well kept (decisions 0500 to 0503): hand-cut corners, double-rule headers, the rovás stick.
+   Cut layers are drawn by the script at the end of the page; without it, edges stay square. */
+.piece{clip-path:polygon(5px 0,calc(100% - 2px) 0,100% 2px,100% calc(100% - 4px),calc(100% - 4px) 100%,1px 100%,0 calc(100% - 1px),0 5px)}
+th{border-bottom:3px double var(--thread);background:transparent;color:var(--thread)}
+.rovas{display:block;width:auto;height:auto;border:0;background:none;flex:none}
+.rovas::after{content:none}
+.panel,.esc,.path,.modes,.ports{--cx-fill:var(--surface);--cx-edge:var(--thread)}
+.term{--cx-fill:var(--bar);--cx-edge:var(--thread)}
+.btn{--cx-fill:var(--surface);--cx-edge:var(--thread)}
+.btn:hover{--cx-fill:var(--hover)}
+.btn.p,.btn.p:hover{--cx-fill:var(--thread)}
+.btn.x{--cx-edge:var(--red)}
+.btn.x.fill{--cx-fill:var(--red)}
+.top nav a.cta{--cx-fill:transparent;--cx-edge:var(--bar-ink)}
+.top nav a.cta:hover{--cx-fill:#2E2B26}
+.top nav a.cta{--cx-ring:var(--bar-ink)}
+.chip{--cx-fill:transparent;--cx-edge:var(--thread)}
+.chip.open{--cx-edge:var(--seam);--cx-dash:3 3}
+.tawrap{display:block;--cx-fill:var(--surface);--cx-edge:var(--seam)}
+.tawrap:hover{--cx-edge:var(--thread)}
+.tawrap.bad{--cx-edge:var(--red);--cx-w:2}
+.tawrap textarea{background:transparent;border-color:transparent}
+.tawrap textarea:focus-visible{outline:none}
+.cutx{background:transparent!important;border-color:transparent!important;isolation:isolate}
+.cutx:not(.esc){position:relative}
+.cutx>svg.cx{position:absolute;z-index:-1;overflow:visible;pointer-events:none}
+.cutx:focus-visible{outline:none}
+svg.cx .ring{display:none}
+.cutx:focus-visible>svg.cx .ring,.tawrap:focus-within>svg.cx .ring{display:inline}
+.esc.cutx::after{display:none}
+.esc.done>svg.cx .st{display:none}
+@media (max-width:720px){.plans .cost{flex-wrap:wrap;justify-content:flex-start}}
+.nots.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:860px){.nots.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="devnote" role="note"><div class="in"><b>Pumi is under development.</b> These pages describe Pumi as it is designed, and many of its features are not built yet.</div></div>
+<header class="top"><div class="in">
+  <a class="brand" href="/" aria-label="Pumi home"><svg viewBox="0 0 240 240" aria-hidden="true"><g transform="translate(-4 18) scale(0.86)"><path d="M36.8 200.9 L46.5 142.8 Q53.5 94.4 80.8 75.9 Q87.8 75.0 92.2 68.0 L100.2 37.2 Q105.4 21.4 116.9 15.2 Q133.6 13.4 145.9 30.2 L151.2 47.8 L136.2 41.6 L133.6 67.1 L151.2 68.0 Q160.9 68.9 167.9 75.9 L207.5 126.1 Q217.2 130.5 215.4 137.5 L211.9 142.8 L181.1 149.8 L203.1 158.6 Q202.2 170.1 192.6 171.0 L136.2 160.4 Q124.8 160.4 122.2 178.0 L120.4 200.9 Z" fill="#B9BEC4" stroke="#B9BEC4" stroke-width="2" stroke-linejoin="round"/><ellipse cx="146.8" cy="114.2" rx="7" ry="4.4" transform="rotate(18 146.8 114.2)" fill="#2B2F33"/></g><path d="M198 130 Q210 148 198 166" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/><path d="M213 118 Q231 148 213 178" fill="none" stroke="#2B9239" stroke-width="7" stroke-linecap="round"/></svg><span>pumi</span></a>
+  <nav aria-label="Main"><a href="/features">Features</a><a href="/architects">For architects</a><a href="#top" aria-current="page" style="text-decoration:underline">For leads</a><a href="/#docs">Docs</a><a href="/#profiles">Profiles</a><a href="https://github.com/getpumi/pumi">Source</a><a class="cta" href="/#start">Get started</a></nav>
+</div></header><main id="top"><div class="ah"><div class="in">
+<h1>For the lead who answers for what ships.</h1>
+<p class="lead">Your team ships more with coding agents. The model bill and the review load grow with it, and so does the chance that a change merges without anyone really checking it. This page follows one team through the same month twice: once with agents working unchecked, and once with Pumi.</p>
+<div class="scen">
+<div><span class="cap">Example team</span><b>Six engineers, each with an agent</b><span class="muted">They work on a wholesale order platform: orders, billing and inventory.</span></div>
+<div><span class="cap">The work</span><b>About 60 changes a week</b><span class="muted">Up from 15 before the agents.</span></div>
+<div><span class="cap">What you answer for</span><b>What ships, what it costs, and why</b><span class="muted">To your own manager, to customers, and in incident reviews.</span></div>
+</div></div></div><section class="ch" id="review"><div class="in"><span class="num">01</span><h2>More output, the same reviewers.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>The agents open four times as many pull requests as the team used to. The reviewers are the same six people.</p><p>Each pull request is long, so the reviewer reads the summary the agent wrote, sees that CI is green, and approves it. Reviews take minutes, and the queue still grows.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>Review becomes a formality, and the queue still grows.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>Pumi checks the work before a person sees it. Each change goes through gates that the agent who wrote it cannot pass for itself, decided from recorded facts: the tests that ran, the paths it changed, what it spent. Judges cite their evidence, and Pumi checks every quote and runs every cited command again. Disputes are argued out in arbitration.</p><p>Work that fails a gate goes back to the agent with a reason, not to a reviewer. A person approves the merge when the profile asks for one, and sees every ruling that was made along the way.</p><div class="panel"><div class="ph"><h3>Track <span class="pid">invoice-export</span>, one week</h3><span class="cap">Example</span></div><div class="scroll"><table>
+<thead><tr><th>What happened</th><th class="r">Plans</th></tr></thead><tbody>
+<tr><td>Merged</td><td class="r num">12</td></tr>
+<tr><td>Sent back by a gate at least once, and fixed by the agent</td><td class="r num">9</td></tr>
+<tr><td>Settled by arbitration</td><td class="r num">3</td></tr>
+<tr><td>Came to a person with a question</td><td class="r num">2</td></tr>
+</tbody></table></div></div></div></div></div></section><section class="ch" id="cost"><div class="in"><span class="num">02</span><h2>Spend has a ceiling.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>The model bill arrives at the end of the month. One agent spent a night retrying a test that could not pass, and the bill shows it.</p><p>Nobody can say what a single change cost, so nobody can say whether it was worth it.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>You learn the cost after it is spent.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>You set hard caps on tokens, cost and time when you adopt Pumi. Every model call goes through Pumi's model gateway, which refuses a call once a cap is reached. No profile and no agent can raise them.</p><p>Each plan also has a budget from the profile, and its spend is shown against that budget while it runs. A plan that reaches its cap stops with a reason, and the work it did is kept.</p><div class="panel"><div class="ph"><h3>Track <span class="pid">invoice-export</span></h3><span class="cap">Example</span></div><div class="scroll"><table>
+<thead><tr><th>Plan</th><th>Status</th><th class="r">Cost</th></tr></thead><tbody>
+<tr><td><span class="pid">add-csv-export</span></td><td><span class="st c-n"><span class="g">◆</span> Needs you</span></td><td class="r num">$4.20 of $12.00</td></tr>
+<tr><td><span class="pid">add-export-schedule</span></td><td><span class="st c-r"><span class="g">●</span> Running</span></td><td class="r num">$2.35 of $10.00</td></tr>
+<tr><td><span class="pid">retry-failed-exports</span></td><td><span class="st c-x"><span class="g">■</span> Stopped at its cap</span><span class="sub">Work kept; a person decides what next</span></td><td class="r num">$10.00 of $10.00</td></tr>
+<tr><td><span class="pid">add-export-format</span></td><td><span class="st c-p"><span class="g">✓</span> Merged</span></td><td class="r num">$6.80 of $12.00</td></tr>
+</tbody></table></div></div></div></div></div></section><section class="ch" id="strictness"><div class="in"><span class="num">03</span><h2>Choose how strict to be, from a record.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>The team argues about whether every change needs two reviewers, or whether the linter should block merges. Each side has a story. Nobody has numbers.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>Process is set by whoever argues longest.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>A profile sets how each gate responds: enforce it, warn and record it, or skip it. It also sets attempts, budgets, how many plans run at once, and whether a person approves the merge.</p><p>Pumi keeps count for every gate: what it caught, how often it stopped work, and what it cost. You tighten or loosen from that record. Tightening is free. Loosening a gate must pass that gate at its current strictness, so a change cannot weaken its own checks.</p><div class="panel"><div class="ph"><h3>Profile <span class="pid">default@1.2</span>, last 30 days</h3><span class="cap">Example</span></div><div class="scroll"><table>
+<thead><tr><th>Gate</th><th>Response</th><th class="r">Caught</th><th class="r">Cost</th></tr></thead><tbody>
+<tr><td>Plan review</td><td>Enforce</td><td class="r num">37</td><td class="r num">$41</td></tr>
+<tr><td>Scope</td><td>Enforce</td><td class="r num">9</td><td class="r num">$0</td></tr>
+<tr><td>Coupling and size budgets</td><td>Warn</td><td class="r num">14</td><td class="r num">$0</td></tr>
+<tr><td>Conformance audit</td><td>Enforce</td><td class="r num">21</td><td class="r num">$58</td></tr>
+<tr><td>Merge approval</td><td>A person approves</td><td class="r num">4</td><td class="r num">&mdash;</td></tr>
+</tbody></table></div></div></div></div></div></section><section class="ch" id="attention"><div class="in"><span class="num">04</span><h2>People see only what needs them.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>An agent stops on a question in someone's terminal, and the question waits there until that person comes back. Another agent does not ask at all, and guesses.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>Questions are lost, or never asked.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>Routine work runs, retries and records itself. Pumi calls a person only for real decisions, cases that arbitration cannot decide, and steps that cannot be undone. Every question goes to one list, and each one stands on its own: the plan, where it stopped, how long it has waited, and what it needs to know. Anyone on the team can answer it in the browser or with <code>pumi answer</code>, and the plan resumes.</p><div class="panel"><div class="ph"><h3>Needs you</h3><span class="cap">Example</span></div><div class="rows">
+<div class="r n"><span class="q">Arbitration reached no ruling: should the invoice export include credit notes?</span><button class="btn sm" type="button">Answer</button><span class="m"><span class="pid">add-csv-export</span> · arbitration, no ruling · 41 min</span></div>
+<div class="r n"><span class="q"><span class="pid">retry-failed-exports</span> stopped at its $10.00 cap. Raise its budget, or cancel it?</span><button class="btn sm" type="button">Decide</button><span class="m">Cap reached · 2 h</span></div>
+<div class="r n"><span class="q">3 plans wait for merge approval, each with the rulings made along the way.</span><button class="btn sm" type="button">Review</button><span class="m">Merge approval</span></div>
+</div></div></div></div></div></section><section class="ch" id="record"><div class="in"><span class="num">05</span><h2>Every merge can be explained later.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>Six months later, an incident review asks why a change that broke invoicing was allowed to merge. The pull request has one approval and a comment: "Looks good."</p><span class="out"><span class="g" aria-hidden="true">×</span><span>The record says who clicked, not why.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>Every decision is an event in one log: each gate, each verdict and its evidence, each ruling, each approval. The commit that lands on your main branch names the decision that allowed it and the tree that was approved, and the attestation is signed with Sigstore keyless signing.</p><p>Anyone can run <code>pumi verify</code> on a clone to check the record, and the trunk check flags any commit that landed without one.</p><div class="panel"><div class="ph"><h3>Why <span class="pid">9c41e7a</span> was allowed to merge</h3><span class="cap">Example</span></div><div class="rows">
+<div class="r"><span class="q">Merge decided under <span class="pid">default@1.2</span></span><span class="st c-p"><span class="g">✓</span> Allowed</span><span class="m">decision.made · basis lists 7 earlier decisions</span></div>
+<div class="r"><span class="q">Plan review sent the plan back once: no task covered empty invoices</span><span class="st c-f"><span class="g">×</span> Sent back</span><span class="m">verdict.recorded · with the quotes it cited</span></div>
+<div class="r"><span class="q">VERIFY passed on the approved tree</span><span class="st c-p"><span class="g">✓</span> Passed</span><span class="m">check.ingested</span></div>
+<div class="r"><span class="q">Approved by a maintainer</span><span class="st c-p"><span class="g">✓</span> Approved</span><span class="m">approval.recorded</span></div>
+</div></div></div></div></div></section><section class="ch" id="models"><div class="in"><span class="num">06</span><h2>Models by role, not by vendor.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>The team's scripts and prompts are written for one provider. When that provider limits the account in the middle of the week, work stops. Moving to another provider means rewriting the scripts.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>One vendor's limits are your team's limits.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>Pumi drives the coding agent your team already uses through a small adapter. Models are named by role, such as frontier and fast, and you map each role to a provider and model. When a provider's usage or rate limit stops a call, Pumi sends it to the fallback model you chose for that role, and records that it did.</p><p>Because roles are separate, the model that reviews a plan can come from a different provider than the model that wrote it.</p><div class="panel"><div class="ph"><h3>Model roles</h3><span class="cap">Example</span></div><div class="scroll"><table>
+<thead><tr><th>Role</th><th>Used for</th><th>Model</th><th>Fallback</th></tr></thead><tbody>
+<tr><td><span class="pid">frontier</span></td><td>Planning and implementing</td><td>Provider A, large model</td><td>Provider A, previous large model</td></tr>
+<tr><td><span class="pid">gate</span></td><td>Reviews and audits</td><td>Provider B, large model</td><td>Provider B, mid-size model</td></tr>
+<tr><td><span class="pid">fast</span></td><td>Small steps</td><td>A local model</td><td>&mdash;</td></tr>
+</tbody></table></div></div></div></div></div></section><section class="ch" id="show"><div class="in"><span class="num">07</span><h2>Show how your code was made.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>A customer's security review asks how code written by agents is controlled. The answer is a slide that describes the review policy.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>A description of the process, not proof of it.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>A repository that uses Pumi can show a badge in its README, drawn by the badge service from your main branch, so nobody can edit it by hand. It shows the profile you run and the share of commits in the last 90 days that landed with a valid attestation. The report page beside it shows what each gate passed and sent back.</p><p>Publishing is off until you turn it on. The badge shows that the process was followed. It does not claim that the software is correct.</p><div class="panel"><div class="ph"><h3>Report for <span class="pid">example/order-platform</span></h3><span class="cap">Example</span></div><div class="scroll"><table>
+<thead><tr><th>Gate</th><th class="r">Passed</th><th class="r">Sent back</th><th class="r">Overridden</th></tr></thead><tbody>
+<tr><td>Plan review</td><td class="r num">148</td><td class="r num">37</td><td class="r num">0</td></tr>
+<tr><td>Scope</td><td class="r num">148</td><td class="r num">9</td><td class="r num">1</td></tr>
+<tr><td>Conformance audit</td><td class="r num">148</td><td class="r num">21</td><td class="r num">0</td></tr>
+</tbody></table></div></div></div></div></div></section><section class="ch" id="adopt"><div class="in"><span class="num">08</span><h2>Start with one team and one change.</h2><div class="vs"><div class="without"><span class="lbl">Without Pumi</span><p>A new process is announced for every team at once. It blocks work on the first day, and teams find ways around it by the end of the month.</p><span class="out"><span class="g" aria-hidden="true">×</span><span>All at once, so it ends as nothing.</span></span></div><div class="with"><span class="lbl">With Pumi</span><p>One engineer can try Pumi on a laptop, in one clone, with no server. When the team adopts it, the same kernel and workflow run as a service: one shared log for every repository, runners that take work on leases, and merge approval as a required status check on the pull request.</p><ol class="weeks">
+<li><span class="k">day 1</span><b>One clone, one plan</b><span>The setup interview asks for your checks and your hard caps.</span></li>
+<li><span class="k">first weeks</span><b>Warn, do not stop</b><span>Gates that existing code would fail start as warnings.</span></li>
+<li><span class="k">when the team joins</span><b>Run it as a service</b><span>One log and one list of questions for everyone.</span></li>
+<li><span class="k">when ready</span><b>Tighten</b><span>Turn on what the record supports. Tightening is free.</span></li>
+</ol></div></div></div></section><section class="ch" id="not"><div class="in"><span class="num">09</span><h2>What Pumi does not do.</h2>
+<ul class="nots two">
+<li><b>It does not rank your people.</b><span>The report shows totals only, never who wrote a commit.</span></li>
+<li><b>It does not replace your tools.</b><span>Your team keeps its coding agent, its models and its forge. Pumi drives them through adapters.</span></li>
+<li><b>It does not decide what to build.</b><span>Ideas, epics and grooming stay in your project management tool. Work that reaches Pumi is already groomed.</span></li>
+<li><b>It does not claim the software is correct.</b><span>It shows that the process you chose was followed, and what that process caught.</span></li>
+</ul></div></section><section class="ch" id="next"><div class="in"><span class="num">10</span><h2>Try it on one change.</h2>
+<p class="lead" style="margin-top:16px">Install Pumi, run the setup interview in a clone, set your hard caps, and run one plan with the default profile. Then read what it decided, what it cost, and why.</p>
+<div class="ctas"><a class="btn p lg" href="/#start">Get started</a><a class="btn lg" href="/architects">Read the architects' page</a></div></div></section></main><!-- 12 footer -->
+<div class="hem" aria-hidden="true"></div>
+<footer><div class="in">
+  <div style="display:grid;gap:8px">
+    <span style="font-weight:700;font-size:18px">pumi</span>
+    <span class="muted">Open source under the Apache License 2.0. Named after the pumi, a herding dog from the hills of western Hungary.</span>
+  </div>
+  <div><h5>Product</h5><ul><li><a href="/#docs">Docs</a></li><li><a href="/#profiles">Profiles</a></li><li><a href="/#start">Get started</a></li></ul></div>
+  <div><h5>Project</h5><ul><li><a href="https://github.com/getpumi/pumi">Source</a></li><li><a href="https://github.com/getpumi/design">Design</a></li><li><a href="https://github.com/getpumi">GitHub</a></li></ul></div>
+  <div><h5>Community</h5><ul><li><a href="https://github.com/getpumi">Contributing</a></li><li><a href="https://github.com/getpumi">Code of conduct</a></li><li><a href="https://github.com/getpumi">Security</a></li></ul></div>
+</div></footer>
+
+
+<script>
+/* Hand-cut corners (0502): clockwise from the top left, fixed for each kind of element. */
+(()=>{const P=[11,3,8,2],C=[6,2,4,1],k=Math.SQRT2-1,NS='http://www.w3.org/2000/svg';
+const poly=(w,h,[a,b,c,d],o)=>{const p=[];
+ if(a){p.push([a+o*k,o])}else p.push([o,o]);
+ if(b){p.push([w-b-o*k,o],[w-o,b+o*k])}else p.push([w-o,o]);
+ if(c){p.push([w-o,h-c-o*k],[w-c-o*k,h-o])}else p.push([w-o,h-o]);
+ if(d){p.push([d+o*k,h-o],[o,h-d-o*k])}else p.push([o,h-o]);
+ if(a)p.push([o,a+o*k]);return 'M'+p.map(q=>q.map(v=>v.toFixed(2)).join(' ')).join(' L')+' Z'};
+const draw=(el,cut)=>{let s=el.querySelector(':scope>svg.cx');if(!s){s=document.createElementNS(NS,'svg');s.setAttribute('class','cx');s.setAttribute('aria-hidden','true');el.prepend(s)}
+ const cs=getComputedStyle(el),bw=parseFloat(cs.borderTopWidth)||0,bl=parseFloat(cs.borderLeftWidth)||0,w=el.offsetWidth,h=el.offsetHeight;if(!w||!h)return;
+ const sw=parseFloat(cs.getPropertyValue('--cx-w'))||1;
+ s.style.left=-bl+'px';s.style.top=-bw+'px';s.setAttribute('width',w);s.setAttribute('height',h);s.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ s.innerHTML=`<path d="${poly(w,h,cut,sw/2)}" style="fill:var(--cx-fill);stroke:var(--cx-edge);stroke-width:${sw};stroke-dasharray:var(--cx-dash,none)"/>`+
+  (el.classList.contains('esc')?`<path class="st" d="${poly(w,h,cut,4.5)}" style="fill:none;stroke:var(--ochre);stroke-width:1.5;stroke-dasharray:5 4"/>`:'')+
+  `<path class="ring" d="${poly(w,h,cut,-3)}" style="fill:none;stroke:var(--cx-ring,var(--thread));stroke-width:2"/>`};
+document.querySelectorAll('textarea').forEach(t=>{const w=document.createElement('span');w.className='tawrap'+(t.classList.contains('bad')?' bad':'');t.before(w);w.append(t)});
+const list=[['.panel,.esc,.path,.modes,.ports,.term,.scen,.without,.aside,.protos,.lic',P],['.btn,.top nav a.cta,.chip,.tawrap,.tag',C]];
+const ro=new ResizeObserver(es=>es.forEach(e=>draw(e.target,e.target._cut)));
+list.forEach(([q,cut])=>document.querySelectorAll(q).forEach(el=>{if(el._cut)return;el._cut=cut;const c0=getComputedStyle(el);if(!c0.getPropertyValue('--cx-fill').trim()){el.style.setProperty('--cx-fill',c0.backgroundColor);el.style.setProperty('--cx-edge',c0.borderTopColor)}el.classList.add('cutx');draw(el,cut);ro.observe(el)}));
+})();
+</script>
+</body></html>
