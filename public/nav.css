@@ -1,0 +1,41 @@
+/* SPDX-License-Identifier: Apache-2.0 */
+/* SPDX-FileCopyrightText: The Pumi Authors */
+/* Page navigation for long pages: a page bar with the current section and a rovás stick that counts the sections read, and a section list. */
+.pagebar{position:sticky;top:0;z-index:20;background:var(--felt);border-bottom:1px solid var(--thread)}
+.pagebar .in{display:flex;align-items:center;gap:12px 24px;min-height:52px;flex-wrap:wrap;padding-block:6px}
+.pagebar .where{display:flex;align-items:baseline;gap:8px;min-width:0;background:none;border:0;padding:6px 0;font:inherit;color:var(--thread);cursor:pointer;text-align:left}
+.pagebar .where .pg{font-weight:700}
+.pagebar .where .sep{color:var(--muted)}
+.pagebar .where .cur{color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:36ch}
+.pagebar .where .chev{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.pagebar .prog{margin-left:auto;display:flex;align-items:center;gap:10px}
+.pagebar .count{font-size:14px;color:var(--muted);white-space:nowrap}
+.stick{display:block;height:22px;overflow:visible}
+.stick .wood{fill:var(--felt-deep);stroke:var(--thread);stroke-width:1}
+.stick .cut{fill:var(--thread)}
+.stick a:focus-visible .hit{stroke:var(--thread);stroke-width:2}
+.stick .hit{fill:transparent;cursor:pointer}
+.switch{display:none;gap:0;border:1px solid var(--thread);background:var(--surface)}
+.js .switch{display:inline-flex}
+.switch button{font:600 14px/1 var(--sans);color:var(--thread);background:none;border:0;padding:8px 12px;cursor:pointer}
+.switch button+button{border-left:1px dashed var(--seam)}
+.switch button[aria-pressed="true"]{background:var(--thread);color:var(--felt)}
+.seclist{display:none}
+.seclist ol{list-style:none;margin:0;padding:0;display:grid}
+.seclist a{display:grid;grid-template-columns:28px minmax(0,1fr);gap:4px;padding:6px 10px;text-decoration:none;font-size:15px;line-height:20px;color:var(--muted);border-left:2px solid transparent}
+.seclist a .n{font-family:var(--mono);font-size:12px;line-height:20px}
+.seclist a:hover{color:var(--thread);background:var(--hover)}
+.seclist a[aria-current="true"]{color:var(--thread);font-weight:600;border-left-color:var(--thread)}
+.seclist.open{display:block;position:absolute;left:0;right:0;top:100%;background:var(--surface);border-bottom:1px solid var(--thread);max-height:70vh;overflow:auto;padding:8px 0;box-shadow:0 8px 16px rgba(0,0,0,.08)}
+main section[data-nav]{scroll-margin-top:72px}
+@media (min-width:1280px){
+  .has-rail main,.has-rail .pagebar{padding-left:232px}
+  .has-rail .seclist{display:block;position:fixed;left:0;top:64px;width:224px;max-height:calc(100vh - 160px);overflow:auto;padding:12px 0 12px 8px}
+  .has-rail .seclist.open{position:fixed;left:0;right:auto;top:64px;box-shadow:none;background:none;border:0}
+  .has-rail .pagebar .where{cursor:default}
+  .has-rail .pagebar .where .chev{display:none}
+  .has-rail .seclist .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);padding:0 10px 8px}
+}
+.seclist .lbl{display:none}
+@media (max-width:640px){.pagebar .count{display:none}.pagebar .where .cur{max-width:22ch}}
+.top nav a[aria-current="page"]{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}

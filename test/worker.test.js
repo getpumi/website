@@ -82,3 +82,13 @@ test("wrangler.jsonc runs the Worker before the static assets", async () => {
   const config = JSON.parse(text.replace(/^\s*\/\/.*$/gm, ""));
   assert.equal(config.assets.run_worker_first, true);
 });
+
+// The pages for architects and leads became perspectives of the story
+// page, so their old addresses open it with that perspective chosen.
+for (const [path, as] of [["/architects", "architect"], ["/leads", "lead"], ["/architects.html", "architect"], ["/leads/", "lead"]]) {
+  test(`${path} redirects to the story as the ${as}`, async () => {
+    const res = await get(path);
+    assert.equal(res.status, 301);
+    assert.equal(res.headers.get("location"), `https://getpumi.dev/story?as=${as}`);
+  });
+}
