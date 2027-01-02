@@ -8,15 +8,6 @@
   "compatibility_date": "2026-11-19",
   "routes": [{ "pattern": "getpumi.dev", "custom_domain": true }],
   "workers_dev": true,
-  "assets": {
-    "directory": "./public",
-    "binding": "ASSETS",
-    // The Worker sees every request first, so a Go module path never
-    // reaches the assets.
-    "run_worker_first": true,
-    "html_handling": "auto-trailing-slash",
-    "not_found_handling": "404-page"
-  },
   "observability": { "enabled": true },
   // Workers Builds runs `npx wrangler preview` for branches other than
   // main, which needs this block, even when it is empty.
